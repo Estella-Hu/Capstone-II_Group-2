@@ -1,0 +1,7 @@
+import pandas as pd
+
+tables: dict[str, pd.DataFrame] = {}
+
+tables["roman_cities"] = pd.read_csv(r"archeology."roman_cities"")
+
+roman_cities = tables["archeology__roman_cities_"][['select_bibliography', 'barrington_atlas_reference']]

@@ -1,0 +1,16 @@
+# Upstream code: clone separately and pin to commit de2ef5c4 (see README.md)
+pneuma-seeker/
+
+# Secrets
+.env
+*.env
+!configs/*.env
+
+# Logs and caches
+main.out
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

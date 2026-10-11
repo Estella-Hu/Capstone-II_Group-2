@@ -1,0 +1,4 @@
+id,domain,answer_type,finished,correct,target,extracted,metrics,t_recall,t_precision,retrieved_recall,n_T,n_source,n_gold,source_tables,unknown_prov_steps,elapsed_s,input_tokens,output_tokens,error
+legal-easy-3,legal,numeric_approximate,True,True,13.1628,13.1628,"{""mean_absolute_error"": 0.0, ""mean_squared_error"": 0.0, ""rae_score"": 1.0, ""relative_error"": 0.0}",1.0,1.0,1.0,1,1,1,"[""2024_csn_number_of_reports_by_type""]",0,130.33,86295,17637,
+legal-easy-4,legal,numeric_exact,True,True,2111635,2111635,"{""success"": 1}",1.0,1.0,1.0,1,1,1,"[""2024_csn_ftc_data_contributors""]",0,163.27,69216,21619,
+legal-easy-5,legal,numeric_exact,True,True,5435,5435,"{""success"": 1}",1.0,1.0,1.0,1,1,1,"[""2024_csn_fraud_reports_by_payment_method""]",0,104.81,42271,12548,

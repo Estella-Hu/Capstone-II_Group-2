@@ -1,0 +1,18 @@
+# Capstone II — Pneuma-Seeker Baseline Reproduction (Group 2)
+
+> Chinese version: [docs/zh/README.zh.md](docs/zh/README.zh.md)
+
+Research question: can a user's long-term memory help Pneuma-Seeker infer latent data needs faster. The current phase only reproduces the baseline and the Knowledge Store. See `CLAUDE.md`, `docs/`, `PROGRESS.md` for details.
+
+## Preparing the upstream code (not inside this repo)
+```bash
+git clone https://github.com/TheDataStation/pneuma-seeker.git pneuma-seeker
+cd pneuma-seeker && git checkout de2ef5c4eefba2658cb7960574c595b1a67db2d2
+```
+Then copy `configs/baseline.env` to `pneuma-seeker/.env` and fill in your own `OPENAI_API_KEY` (never commit it).
+
+## Directories
+- `harness/` experiment scripts　`patches/` patches to upstream　`configs/` env templates　`results/` results of each run　`notes/` analysis notes
+
+## One-command rerun
+To be added once the harness is complete.

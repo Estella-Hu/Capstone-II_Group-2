@@ -1,0 +1,28 @@
+{
+  "run_id": "trial_legal3_20261011",
+  "kind": "single_turn",
+  "time": "2026-10-11T14:56:06",
+  "upstream_commit": "de2ef5c4eefba2658cb7960574c595b1a67db2d2",
+  "env_switches": {
+    "LLM_PATH": "o4-mini",
+    "USE_AZURE_LLM": "false",
+    "USE_AZURE_EMBED_MODEL": "false",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "ENABLE_WEB_SEARCH": "false",
+    "ENABLE_WEB_CRAWL": "false",
+    "ENABLE_MEMORY_LAYER": "false",
+    "ENABLE_MEMORY_AUTO_EXTRACTION": "false"
+  },
+  "use_memory": false,
+  "plan_mode": false,
+  "domains": [
+    "legal"
+  ],
+  "limit": 3,
+  "ids": null,
+  "extract_model": "gpt-4.1-mini",
+  "judge_model": "gpt-5-mini",
+  "numeric_approx_rel_tol": 0.01,
+  "note": "env_switches only contains the non-sensitive switches explicitly set in .env; unset items use the upstream code defaults (e.g. MAX_CONDUCTOR_STEPS=10)"
+}
