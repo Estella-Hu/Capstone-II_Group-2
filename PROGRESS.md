@@ -83,3 +83,10 @@ Format:
 - Problems / deviations: translation was done by sub-agents and then independently verified as above. `docs/zh/` copies are snapshots; from now on both versions of `PROGRESS.md` are updated together. Not yet pushed.
 - Next: commit and push after the human reviews the file list; then run wildfire (18 questions, est. $3–5), then the remaining 25 legal questions.
 - run_id: none
+
+## [2026-10-11] Shared Neon PostgreSQL connection
+- What was done: Configured local ignored environment files for the shared Neon database; added an English credential-free connection template and setup guide.
+- Results / numbers: Read-only authentication and SELECT 1 succeeded; client-side TLS verified using psycopg. No schema or data was changed.
+- Problems / deviations: Application startup and schema initialization were not tested. Credentials are excluded from tracked files.
+- Next: Verify backend startup against Neon before implementing Schema Memory.
+- run_id: none

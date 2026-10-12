@@ -16,3 +16,6 @@ Then copy `configs/baseline.env` to `pneuma-seeker/.env` and fill in your own `O
 
 ## One-command rerun
 To be added once the harness is complete.
+
+## Shared PostgreSQL
+See [the Neon setup guide](docs/NEON_SETUP.md) and [credential-free connection template](configs/neon.env.example). Keep database credentials in your local `.env` only.
