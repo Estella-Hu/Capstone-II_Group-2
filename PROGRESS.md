@@ -90,3 +90,10 @@ Format:
 - Problems / deviations: Application startup and schema initialization were not tested. Credentials are excluded from tracked files.
 - Next: Verify backend startup against Neon before implementing Schema Memory.
 - run_id: none
+
+## [2026-10-11] Neon application bootstrap and Schema Memory storage
+- What was done: Added an additive backend entry point reusing the pinned upstream app and a separate schema_memories table with authenticated create/list/delete routes. Kept upstream source, dataset databases, and prebuilt indices unchanged. Local startup uses a private admin password rather than the baseline example password.
+- Results / numbers: Full app startup and admin login succeeded against Neon. Existing Knowledge Store create/list/delete and Schema Memory JSON round trips passed. Cross-user listing/deletion, unauthenticated writes, ownership spoofing, and pagination validation were checked. Live integration tests: 2 passed; existing scoring tests: 10 passed. HTTP health, login, schema-memory listing, and logout passed on port 8001. Five application tables confirmed. Temporary test users and memory records were cleaned up.
+- Problems / deviations: Upstream logs bearer tokens; runtime logs remain local and ignored, and logging was suppressed during authenticated integration tests. The local environment reuses existing installed packages; baseline experiment dependency parity was not verified. No LLM calls, benchmark reruns, embeddings, retrieval, or Conductor injection were performed. Schema Memory entries are caller-reviewed states; this API does not certify convergence.
+- Next: Add history ingestion and user/domain-scoped retrieval, then connect retrieved Schema Memory to the Conductor and UI under a separate experimental condition.
+- run_id: temporary-connectivity-test (test records removed)
