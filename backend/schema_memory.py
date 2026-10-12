@@ -15,6 +15,12 @@ from pneuma_seeker.shared.config import Config
 router = APIRouter(prefix="/schema-memory", tags=["Schema Memory"])
 
 
+@router.get("/status")
+def status(user: UserRecord = Depends(get_current_user)):
+    return {"schema_memory_enabled": True,
+            "knowledge_store_enabled": Config().ENABLE_MEMORY_LAYER}
+
+
 class SchemaMemoryInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_id: str = Field(min_length=1, max_length=200)
@@ -104,3 +110,36 @@ def delete_entry(memory_id: UUID, user: UserRecord = Depends(get_current_user)):
     if deleted is None:
         raise HTTPException(status_code=404, detail="Schema memory not found")
     return Response(status_code=204)
+
+
+class SaveChatInput(BaseModel):
+    session_id: str = Field(min_length=1, max_length=200, pattern=r"^[A-Za-z0-9_-]+$")
+    domain: str = Field(min_length=1, max_length=100)
+    intent_summary: str = Field(min_length=1, max_length=20000)
+    user_definitions: dict[str, Any] = Field(default_factory=dict)
+
+
+@router.post("/from-chat", status_code=201)
+async def save_chat(payload: SaveChatInput, user: UserRecord = Depends(get_current_user)):
+    from pneuma_seeker.routers.chat import require_dataset_access, session_manager
+    require_dataset_access(payload.domain, user)
+    session = await session_manager.get_chat_session_async(user.user_id, payload.session_id, payload.domain)
+    state = session.conductor.state
+    if session.dataset_name != payload.domain:
+        raise HTTPException(status_code=409, detail="The selected dataset does not match this conversation")
+    if not state.is_S_executed or not state.T or not state.S:
+        raise HTTPException(status_code=409, detail="Execute the analysis script before saving this analysis")
+    question = "\n".join(message["content"] for message in session.messages
+                         if message["role"] == "user")[-20000:]
+    # Store structure, not full source datasets. Saving is an explicit user review,
+    # not a claim that script execution proves mathematical correctness.
+    schema = {name: {"columns": list(table.content.columns),
+                     "dtypes": {column: str(dtype) for column, dtype
+                                in table.content.dtypes.items()},
+                     "column_descriptions": state.column_descriptions.get(name, {})}
+              for name, table in state.T.items()}
+    entry = SchemaMemoryInput(session_id=payload.session_id, domain=payload.domain,
+                              question=question, intent_summary=payload.intent_summary,
+                              target_schema=schema, script=state.S,
+                              user_definitions=payload.user_definitions)
+    return create_entry(entry, user)

@@ -59,10 +59,10 @@ authentication; client-supplied user IDs are rejected. Other users' records
 cannot be listed or deleted through these endpoints.
 
 Only save reviewed, converged history states for experiments. This initial API
-does not certify convergence or automatically save chats. No embeddings, BM25
-retrieval, Conductor injection, or Schema Memory UI are implemented yet. Merely
-saving a record does not make the agent use it. The existing `use_memory` switch
-continues to control upstream behavior, not this new store.
+does not certify convergence or automatically save chats. Schema Memory uses user/domain-scoped PostgreSQL full-text retrieval (no embeddings)
+and supplies historical T/S and intent to the Conductor only when the separate
+Schema Memory control is enabled. The upstream `use_memory` switch continues
+to control Knowledge Store behavior separately.
 
 ## Live verification
 
@@ -123,5 +123,30 @@ The resulting execution returned 738 / 15,388 * 100 = 4.796%, matching the
 benchmark and an independent read-only SQL check. State confirmed
 `is_S_executed=True`. This is a successful clarified multi-turn smoke test,
 not a successful original single-turn baseline. Review execution evidence before
-saving a state as trusted history. No automatic execution-evidence guard has
-been implemented in this change.
+saving a state as trusted history. The final-response numeric guard now falls back to the actual execution preview
+when generated prose contains numbers unsupported by that preview or the current
+question. This conservative check does not prove semantic correctness or verify
+that every filter matches the requested scope.
+
+## Team UI and controlled comparison
+
+The modified upstream UI is maintained in `ui/`; see `ui/UPSTREAM.md` for provenance.
+Copy `ui/.env.example` to `ui/.env.local`, run `npm ci`, then `npm run build`
+and `npm start` from `ui/`. The backend defaults to port 8001; the UI uses port 3000.
+Keep local credentials out of Git.
+
+Knowledge Store and Schema Memory are independent controls, both initially off.
+The backend baseline disables Knowledge Store. Schema Memory supports listing,
+removing, and explicitly saving reviewed analyses after script execution.
+Saving preserves table column structure, the script, user scope, and source session;
+it does not copy entire datasets. The panel reports which histories were supplied
+for the last request.
+
+Compare identical prompts in separate fresh chats with Knowledge Store off.
+In a local user-observed comparison, Schema Memory off requested clarification
+of the previous scope, while Schema Memory on returned 15,388 samples, 738
+violations, and 4.796%. The backend execution log and independent CSV count
+confirmed those numbers. An earlier generated response reported different
+counts despite correct execution; the numeric guard was added for this failure.
+This is a development smoke test, not a controlled aggregate accuracy result.
+The guard applies to both conditions and must be kept constant across comparisons.
