@@ -91,3 +91,37 @@ and logout checks. Neon contains the expected application tables, including
 `schema_memories`. Temporary test users were confirmed removed. No paid model
 calls were made. End-to-end analysis and dependency parity with the original
 baseline environment were not tested in this storage-only change.
+
+## Model endpoint isolation
+
+The launcher treats the repository's local `.env` as authoritative. It selects
+`OPENAI_BASE_URL` from that file, defaulting to `https://api.openai.com/v1`,
+instead of inheriting a desktop agent's local model proxy. Keep
+`OPENAI_API_KEY` private. To intentionally use a compatible endpoint, set its
+URL explicitly in the local `.env` and confirm it returns ordinary text/JSON
+rather than injecting native tool calls that Pneuma does not handle.
+
+After editing model settings, restart the backend and use a fresh conversation.
+
+## Analysis smoke test and current limitation
+
+After endpoint isolation, the original 2013 beach-water question successfully
+retrieved the dataset, but its first answer was still wrong: 4.082%, without
+executing S. Do not treat a completed response or a plausible number as verified.
+
+The following follow-up was validated in the same session with Memory and Plan
+mode disabled:
+
+> Use violation=True as the indicator of bacterial exceedance; a separate closure
+> table is not required. Use all records in water_body_testing_2013 as the
+> denominator. Please actually execute a calculation script against the table,
+> count the total samples and violation=True rows, then calculate
+> (violations / total samples) * 100 rounded to three decimal places.
+> Do not infer or invent counts from table previews.
+
+The resulting execution returned 738 / 15,388 * 100 = 4.796%, matching the
+benchmark and an independent read-only SQL check. State confirmed
+`is_S_executed=True`. This is a successful clarified multi-turn smoke test,
+not a successful original single-turn baseline. Review execution evidence before
+saving a state as trusted history. No automatic execution-evidence guard has
+been implemented in this change.

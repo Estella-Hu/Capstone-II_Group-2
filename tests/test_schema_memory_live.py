@@ -14,8 +14,21 @@ logging.disable(logging.CRITICAL)
 
 from fastapi.testclient import TestClient  # noqa: E402
 from backend.app import app  # noqa: E402
+from backend.app import ROOT  # noqa: E402
 from backend.schema_memory import connect  # noqa: E402
 from pneuma_seeker.routers.auth import user_db  # noqa: E402
+from dotenv import dotenv_values  # noqa: E402
+from pneuma_seeker.shared.config import Config  # noqa: E402
+from pneuma_seeker.services.language_model.impl.openai_llm import OpenAILLM  # noqa: E402
+
+
+def test_backend_uses_local_model_credentials_and_endpoint():
+    local = dotenv_values(ROOT / ".env")
+    config = Config()
+    assert config.OPENAI_API_KEY == local["OPENAI_API_KEY"]
+    model = OpenAILLM(config, logging.getLogger(__name__))
+    expected = local.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+    assert str(model.client.base_url).rstrip("/") == expected.rstrip("/")
 
 
 @pytest.fixture(scope="module")
