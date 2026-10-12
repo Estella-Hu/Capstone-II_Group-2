@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChatSidebar } from "@/components/ChatSidebar";
+import { AnalysisDetailsPanel } from "@/components/AnalysisDetailsPanel";
+import type { SchemaMemoryUse } from "@/lib/types";
 import { SchemaMemoryPanel } from "@/components/SchemaMemoryPanel";
 import { request } from "@/lib/api/base";
 import { MainChatArea } from "@/components/MainChatArea";
@@ -75,6 +77,14 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
   const [planMode, setPlanMode] = useState(false);
   const [useMemory, setUseMemory] = useState(false);
   const [useSchemaMemory, setUseSchemaMemory] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [detailsDismissed, setDetailsDismissed] = useState(false);
+  const [detailsTab, setDetailsTab] = useState<"analysis" | "memory">("analysis");
+  const [selectedMemoryUse, setSelectedMemoryUse] = useState<SchemaMemoryUse | undefined>();
+  useEffect(() => { setSelectedMemoryUse(undefined); setDetailsOpen(false); setDetailsDismissed(false); setDetailsTab("analysis"); }, [activeChatId]);
+  const openMemory = (used?: SchemaMemoryUse) => {
+    setSelectedMemoryUse(used); setDetailsTab("memory"); setDetailsOpen(true); setDetailsDismissed(false);
+  };
   const [knowledgeStoreAvailable, setKnowledgeStoreAvailable] = useState(false);
   useEffect(() => {
     if (!authChecked || !user) return;
@@ -459,7 +469,9 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
       status: "Streaming response...",
     }));
 
-    updateChatState(chatId, (prev) => ({ ...prev, schemaMemoryUse: { enabled: useSchemaMemory, entries: [] } }));
+    updateChatState(chatId, (prev) => ({ ...prev, schemaMemoryUse: { enabled: useSchemaMemory, pending: useSchemaMemory, entries: [] } }));
+    updateChatState(chatId, (prev) => ({ ...prev, messages: prev.messages.map((message, index) => index === assistantIndex
+      ? { ...message, schemaMemoryUse: { enabled: useSchemaMemory, pending: useSchemaMemory, entries: [] } } : message) }));
     let assistantText = "";
     let thoughtsArray: string[] = [];
     const sentAsPlanMode = planMode;
@@ -474,7 +486,11 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
         use_schema_memory: useSchemaMemory,
       })) {
         if (event.sender === "schema_memory") {
-          updateChatState(chatId, (prev) => ({ ...prev, schemaMemoryUse: { enabled: !!event.enabled, entries: event.entries ?? [] } }));
+          updateChatState(chatId, (prev) => {
+            const used = { enabled: !!event.enabled, entries: event.entries ?? [] };
+            return { ...prev, schemaMemoryUse: used, messages: prev.messages.map((message, index) => index === assistantIndex
+              ? { ...message, schemaMemoryUse: used } : message) };
+          });
         }
         if (event.sender === "log") {
           const cleanLog = event.text.replace(/^LOG\s*:\s*/i, ""); // Strip "LOG:" safely
@@ -556,7 +572,11 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
           if (data.messages && data.messages.length > 0) {
             updateChatState(chatId, (current) => ({
               ...current,
-              messages: cloneMessages(data.messages ?? []),
+              messages: cloneMessages(data.messages ?? []).map((message, index) => {
+                const existing = current.messages[index];
+                return existing?.role === message.role && existing.content === message.content
+                  ? { ...message, schemaMemoryUse: existing.schemaMemoryUse } : message;
+              }),
               dataset: data.dataset_name ?? current.dataset,
             }));
           }
@@ -752,7 +772,7 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
 
             <div
               className={`mt-8 grid min-h-0 flex-1 gap-6 ${
-                showInspector ? "lg:grid-cols-[minmax(0,1fr)_420px]" : ""
+                ((showInspector || detailsOpen) && !detailsDismissed) ? "lg:grid-cols-[minmax(0,1fr)_380px]" : ""
               }`}
             >
               <MainChatArea
@@ -766,15 +786,20 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
                 useSchemaMemory={useSchemaMemory}
                 onToggleSchemaMemory={() => setUseSchemaMemory((prev) => !prev)}
                 knowledgeStoreAvailable={knowledgeStoreAvailable}
-                memoryPanel={<SchemaMemoryPanel domain={selectedDataset ?? null} chatId={activeChatId}
-                  executed={!!sidebar?.state.is_S_executed} streaming={isStreaming} enabled={useSchemaMemory}
-                  used={chatStateById[activeChatId]?.schemaMemoryUse} />}
+                onOpenMemory={openMemory}
+                onOpenAnalysis={showInspector ? () => { setDetailsTab("analysis"); setDetailsOpen(true); setDetailsDismissed(false); } : undefined}
                 useMemory={useMemory}
                 onToggleUseMemory={() => setUseMemory((prev) => !prev)}
               />
 
-              {showInspector && (
-                <InspectorSidebar
+              <AnalysisDetailsPanel open={detailsOpen} visible={(showInspector || detailsOpen) && !detailsDismissed}
+                tab={detailsTab} onTabChange={(tab) => { setDetailsTab(tab); if (tab === "analysis") setSelectedMemoryUse(undefined); }}
+                onClose={() => { setDetailsOpen(false); setDetailsDismissed(true); }}
+                memory={<SchemaMemoryPanel domain={selectedDataset ?? null} chatId={activeChatId}
+                  executed={!!sidebar?.state.is_S_executed} streaming={isStreaming} enabled={useSchemaMemory}
+                  hasMessages={messages.length > 0} historical={!!selectedMemoryUse}
+                  used={selectedMemoryUse ?? chatStateById[activeChatId]?.schemaMemoryUse} />}
+                analysis={showInspector ? <InspectorSidebar
                   // Force a full remount on chat switch. InspectorSidebar and
                   // its step sub-components (MaterializeViewsStep,
                   // ExecuteScriptStep) hold local useState seeded from the
@@ -797,7 +822,8 @@ export function ChatApp({ initialChatId }: { initialChatId?: string }) {
                   onProvenanceDownload={handleProvenanceDownload}
                   sidebarStatus={sidebarStatus}
                 />
-              )}
+                : <p className="p-3 text-sm text-slate">Run an analysis to see retrieved tables, scripts, and execution results here.</p>}
+              />
             </div>
           </div>
         </div>

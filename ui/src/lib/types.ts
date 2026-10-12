@@ -2,6 +2,7 @@
 export type ChatRole = "user" | "assistant" | "system";
 
 export interface ChatMessage {
+  schemaMemoryUse?: SchemaMemoryUse;
   role: ChatRole;
   content: string;
   thoughts?: string[];
@@ -156,6 +157,7 @@ export interface ChatRequest {
 }
 
 export interface SchemaMemoryUse {
+  pending?: boolean;
   enabled: boolean;
   entries: { memory_id: string; session_id: string; intent_summary: string }[];
 }

@@ -1,5 +1,5 @@
 // src/components/ChatMessage.tsx
-import type { ChatMessage as ChatMessageType } from "@/lib/types";
+import type { ChatMessage as ChatMessageType, SchemaMemoryUse } from "@/lib/types";
 import { useMemo, useState } from "react";
 import { renderMarkdown } from "@/lib/markdown";
 
@@ -108,9 +108,11 @@ function ThinkingProcess({
 export function ChatMessage({
   message,
   isLatestAssistant = false,
+  onOpenMemory,
 }: {
   message: ChatMessageType;
   isLatestAssistant?: boolean;
+  onOpenMemory?: (used: SchemaMemoryUse) => void;
 }) {
   const isUser = message.role === "user";
   const align = isUser ? "items-end" : "items-start";
@@ -181,11 +183,18 @@ export function ChatMessage({
           )
         )}
       </div>
+      {!isUser && message.content && message.schemaMemoryUse && !message.schemaMemoryUse.pending && onOpenMemory &&
+        <button type="button" onClick={() => onOpenMemory(message.schemaMemoryUse!)}
+          className="flex items-center gap-1.5 px-1 text-xs text-slate hover:text-ember">
+          <span aria-hidden="true">↺</span> Schema Memory · {message.schemaMemoryUse.enabled
+            ? `${message.schemaMemoryUse.entries.length} ${message.schemaMemoryUse.entries.length === 1 ? "analysis" : "analyses"} supplied`
+            : "Off for this request"} <span aria-hidden="true">↗</span>
+        </button>}
     </div>
   );
 }
 
-export function ChatMessageList({ messages }: { messages: ChatMessageType[] }) {
+export function ChatMessageList({ messages, onOpenMemory }: { messages: ChatMessageType[]; onOpenMemory?: (used: SchemaMemoryUse) => void }) {
   if (messages.length === 0) {
     return (
       <div className="flex flex-col flex-1 h-full">
@@ -204,6 +213,7 @@ export function ChatMessageList({ messages }: { messages: ChatMessageType[] }) {
           <ChatMessage
             key={i}
             message={msg}
+            onOpenMemory={onOpenMemory}
             isLatestAssistant={isLatestAssistant}
           />
         );

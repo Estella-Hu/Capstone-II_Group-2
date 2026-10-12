@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 type ChatComposerProps = {
+  onOpenMemory?: () => void;
+  onOpenAnalysis?: () => void;
   isSending: boolean;
   onSend: (message: string) => void;
   className?: string;
@@ -18,6 +20,8 @@ const TEXTAREA_MIN_HEIGHT = 40;
 const TEXTAREA_MAX_HEIGHT = 200;
 
 export function ChatComposer({
+  onOpenMemory,
+  onOpenAnalysis,
   isSending,
   onSend,
   className,
@@ -158,10 +162,13 @@ export function ChatComposer({
             )}
             {onToggleSchemaMemory && <button type="button" aria-pressed={useSchemaMemory}
               onClick={onToggleSchemaMemory} disabled={isSending}
-              title="Use your saved analysis schemas and scripts to interpret this request"
+              aria-label="Schema Memory"
+              title={useSchemaMemory ? "ON for the next message: retrieve your saved analysis scope" : "OFF for the next message: do not retrieve saved analyses"}
               className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition disabled:opacity-50 ${useSchemaMemory ? "border-ember/60 bg-ember/10 text-ember" : "border-sand-strong/70 text-slate/70 hover:text-slate"}`}>
-              Schema Memory
+              Schema Memory <span className="ml-1 text-[10px] font-semibold">{useSchemaMemory ? "ON" : "OFF"}</span>
             </button>}
+            {onOpenMemory && <button type="button" onClick={onOpenMemory} className="ml-auto rounded-full px-2 py-1 text-xs text-slate hover:text-ember">Manage memory ↗</button>}
+            {onOpenAnalysis && <button type="button" onClick={onOpenAnalysis} className="rounded-full px-2 py-1 text-xs text-slate hover:text-ember lg:hidden">Analysis ↗</button>}
           </div>
         )}
       </div>

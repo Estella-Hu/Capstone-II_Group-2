@@ -2,8 +2,8 @@
 "use client";
 import { ChatMessageList } from "@/components/ChatMessage";
 import { ChatComposer } from "@/components/ChatComposer";
-import type { ChatMessage as ChatMessageType } from "@/lib/types";
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ChatMessage as ChatMessageType, SchemaMemoryUse } from "@/lib/types";
+import { useEffect, useRef } from "react";
 
 interface MainChatAreaProps {
   messages: ChatMessageType[];
@@ -16,7 +16,8 @@ interface MainChatAreaProps {
   useSchemaMemory?: boolean;
   onToggleSchemaMemory?: () => void;
   knowledgeStoreAvailable?: boolean;
-  memoryPanel?: ReactNode;
+  onOpenMemory?: (used?: SchemaMemoryUse) => void;
+  onOpenAnalysis?: () => void;
   useMemory?: boolean;
   onToggleUseMemory?: () => void;
 }
@@ -50,7 +51,8 @@ export function MainChatArea({
   useSchemaMemory,
   onToggleSchemaMemory,
   knowledgeStoreAvailable,
-  memoryPanel,
+  onOpenMemory,
+  onOpenAnalysis,
   useMemory,
   onToggleUseMemory,
 }: MainChatAreaProps) {
@@ -120,12 +122,13 @@ export function MainChatArea({
           {isHistoryLoading ? (
             <HistoryLoadingSkeleton />
           ) : (
-            <ChatMessageList messages={messages} />
+            <ChatMessageList messages={messages} onOpenMemory={onOpenMemory} />
           )}
         </div>
       </div>
-      {memoryPanel}
       <ChatComposer
+        onOpenMemory={() => onOpenMemory?.()}
+        onOpenAnalysis={onOpenAnalysis}
         isSending={isStreaming}
         onSend={onSend}
         planMode={planMode}
