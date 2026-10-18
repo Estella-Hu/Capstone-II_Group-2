@@ -5,6 +5,7 @@ from functools import wraps
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from backend.schema_lifecycle import record_retrieval
 from backend.schema_memory import connect
 from pneuma_seeker.routers.auth import get_current_user
 from pneuma_seeker.routers.chat import chat as upstream_chat, require_dataset_access
@@ -25,6 +26,7 @@ def retrieve(user_id: str, domain: str, query: str, session_id: str):
                     || ' ' || user_definitions::text || ' ' || target_schema::text) AS document
                 FROM schema_memories
                 WHERE user_id = %s AND domain = %s AND session_id <> %s
+                  AND status <> 'purged'
             ) history
             CROSS JOIN (SELECT replace(plainto_tsquery('english', %s)::text,
                 ' & ', ' | ')::tsquery AS terms) search
@@ -39,6 +41,7 @@ def retrieve(user_id: str, domain: str, query: str, session_id: str):
             rows = conn.execute("""
                 SELECT * FROM schema_memories
                 WHERE user_id = %s AND domain = %s AND session_id <> %s
+                  AND status <> 'purged'
                 ORDER BY created_at DESC, memory_id LIMIT 3
             """, (user_id, domain, session_id)).fetchall()
     for row in rows:
@@ -83,7 +86,9 @@ async def chat(request: Request, user: UserRecord = Depends(get_current_user)):
         raise HTTPException(status_code=400, detail="A dataset and nonempty message are required")
     require_dataset_access(domain, user)
     enabled = body.get("use_schema_memory") is True
-    entries = retrieve(user.user_id, domain, query, body.get("chat_id", "default_chat")) if enabled else []
+    session_id = body.get("chat_id", "default_chat")
+    entries = retrieve(user.user_id, domain, query, session_id) if enabled else []
+    record_retrieval(user.user_id, session_id, entries)
     response = await upstream_chat(request, user)
     upstream_stream = response.body_iterator
 
