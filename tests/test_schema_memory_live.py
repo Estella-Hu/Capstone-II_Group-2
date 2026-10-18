@@ -181,3 +181,81 @@ def test_save_chat_stores_table_structure_and_requires_execution(client, account
     assert client.post("/api/schema-memory/from-chat", headers=headers[0], json=body).status_code == 409
     assert client.post("/api/schema-memory/from-chat", headers=headers[0],
                        json={**body, "session_id": "../../other-user"}).status_code == 422
+
+
+def test_lifecycle_policy_pinning_restore_and_audit(client, accounts, monkeypatch):
+    from backend import schema_chat, schema_lifecycle
+    ids, headers = accounts
+    base = {"session_id": "old", "domain": "environment", "question": "Beach rates in 2013.",
+            "intent_summary": "Yearly rates.", "target_schema": {"t": {"columns": ["a"]}},
+            "script": "x = 1\n" * 1000}
+
+    def create(**extra):
+        response = client.post("/api/schema-memory/entries", headers=headers[0], json={**base, **extra})
+        assert response.status_code == 201
+        return response.json()
+
+    plain = create()
+    pinned = create(user_definitions={"rounding": 3})
+    held_out = create(run_id="heldout-run")
+    assert plain["status"] == "active" and not plain["pinned"] and pinned["pinned"]
+
+    def age(memory_id, days):
+        with connect() as conn:
+            conn.execute("UPDATE schema_memories SET created_at = NOW() - make_interval(days => %s) "
+                         "WHERE memory_id = %s", (days, memory_id))
+
+    def status(memory_id):
+        rows = client.get("/api/schema-memory/entries?status=all", headers=headers[0]).json()["items"]
+        return next(r for r in rows if r["memory_id"] == memory_id)
+
+    for entry in (plain, pinned, held_out):
+        age(entry["memory_id"], 40)
+    monkeypatch.setenv("SCHEMA_MEMORY_PROTECTED_RUN_IDS", "heldout-run")
+    monkeypatch.setenv("SCHEMA_MEMORY_LIFECYCLE", "off")
+
+    dry = client.post("/api/schema-memory/maintenance", headers=headers[0]).json()
+    assert dry["compress"] == [plain["memory_id"]]
+    assert client.post("/api/schema-memory/maintenance?dry_run=false", headers=headers[0]).status_code == 409
+    assert status(plain["memory_id"])["status"] == "active"
+
+    monkeypatch.setenv("SCHEMA_MEMORY_LIFECYCLE", "on")
+    client.post("/api/schema-memory/maintenance?dry_run=false", headers=headers[0])
+    compressed = status(plain["memory_id"])
+    assert compressed["status"] == "compressed" and len(compressed["script"]) < len(base["script"])
+    assert compressed["intent_summary"] == base["intent_summary"]
+    assert status(pinned["memory_id"])["status"] == "active"
+    assert status(held_out["memory_id"])["status"] == "active"
+
+    # One stage per run: a compressed entry is purged only after the purge age.
+    assert client.post("/api/schema-memory/maintenance", headers=headers[0]).json()["purge"] == []
+    age(plain["memory_id"], 100)
+    with connect() as conn:
+        conn.execute("UPDATE schema_memories SET status_changed_at = NOW() - interval '100 days' "
+                     "WHERE memory_id = %s", (plain["memory_id"],))
+    client.post("/api/schema-memory/maintenance?dry_run=false", headers=headers[0])
+    assert status(plain["memory_id"])["status"] == "purged"
+    listed = client.get("/api/schema-memory/entries", headers=headers[0]).json()["items"]
+    assert plain["memory_id"] not in [r["memory_id"] for r in listed]
+    hits = schema_chat.retrieve(ids[0], "environment", "beach rates 2013", "new")
+    assert plain["memory_id"] not in [str(r["memory_id"]) for r in hits]
+
+    restored = client.post(f"/api/schema-memory/entries/{plain['memory_id']}/restore", headers=headers[0]).json()
+    assert restored["status"] == "active" and restored["script"] == base["script"]
+    assert client.post(f"/api/schema-memory/entries/{pinned['memory_id']}/compress",
+                       headers=headers[0]).status_code == 409
+    assert client.post(f"/api/schema-memory/entries/{plain['memory_id']}/restore",
+                       headers=headers[1]).status_code == 404
+
+    # Retrieval and convergence counters.
+    rows = schema_chat.retrieve(ids[0], "environment", "beach rates 2013", "new-session")
+    schema_lifecycle.record_retrieval(ids[0], "new-session", rows)
+    schema_lifecycle.record_converged(ids[0], "new-session")
+    schema_lifecycle.record_converged(ids[0], "new-session")  # idempotent per session
+    counted = status(str(rows[0]["memory_id"]))
+    assert counted["retrieval_count"] == 1 and counted["converged_count"] == 1
+    assert counted["last_retrieved_at"] is not None
+
+    ops = {o["op"] for o in client.get("/api/schema-memory/operations", headers=headers[0]).json()["items"]}
+    assert {"compress", "purge", "restore", "retrieve", "converged"} <= ops
+    assert client.get("/api/schema-memory/operations", headers=headers[1]).json()["items"] == []

@@ -150,3 +150,38 @@ confirmed those numbers. An earlier generated response reported different
 counts despite correct execution; the numeric guard was added for this failure.
 This is a development smoke test, not a controlled aggregate accuracy result.
 The guard applies to both conditions and must be kept constant across comparisons.
+
+## Lifecycle: usage tracking, compression, and purge
+
+Entries are `active`, `compressed`, or `purged` (soft-deleted). The policy is a
+design choice of ours, not prescribed by the literature, and it changes what the
+Conductor sees. Treat it as an experimental variable: keep it off or fixed during
+main runs, and never let it touch held-out history. Every operation is logged in
+`schema_memory_ops` (`GET /api/schema-memory/operations`).
+
+- **Usage:** each retrieval increments `retrieval_count` and sets
+  `last_retrieved_at`. Retrieval only means the entry outranked others; an entry
+  is credited in `converged_count` only when the session that retrieved it ends in
+  a reviewed save through `/from-chat` (once per session).
+- **Compression:** keeps `intent_summary`, `target_schema`, and `user_definitions`;
+  replaces `script` with a deterministic head/tail digest (no LLM) and moves the
+  full script to `schema_memory_cold`. Compressed entries are still retrieved.
+- **Purge:** soft-delete with a grace period (`purge_after`); purged entries are
+  hidden from listing (unless `?status=purged|all`) and retrieval, then hard-deleted
+  by a later maintenance run. `restore` recovers a compressed or purged entry.
+- **Pinning:** entries with non-empty `user_definitions` are pinned automatically
+  (existing ones backfilled once). Pinned entries are never compressed or purged.
+- **Maintenance:** `POST /api/schema-memory/maintenance` (dry run by default) acts
+  only on the caller's entries and moves each at most one stage per run. Applying
+  requires `SCHEMA_MEMORY_LIFECYCLE=on`; nothing runs automatically. Manual
+  `POST /entries/{id}/{pin|unpin|compress|purge|restore}` works regardless.
+
+Settings (env): `SCHEMA_MEMORY_LIFECYCLE` (default `off`),
+`SCHEMA_MEMORY_COMPRESS_DAYS` (30), `SCHEMA_MEMORY_PURGE_DAYS` (90),
+`SCHEMA_MEMORY_GRACE_DAYS` (14), `SCHEMA_MEMORY_PROTECTED_RUN_IDS` (comma-separated
+`run_id`s that every policy operation skips). Age is measured from the latest of
+last retrieval, last state change, and creation.
+
+Verification status: code compiles; the new live test
+(`test_lifecycle_policy_pinning_restore_and_audit`) was written but not yet run,
+since this checkout has no `.env` or upstream clone (unverified).

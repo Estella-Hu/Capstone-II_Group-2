@@ -41,6 +41,8 @@ async def lifespan(application):
 
 app.router.lifespan_context = lifespan
 app.include_router(router, prefix="/api")
+from backend.schema_lifecycle import router as schema_lifecycle_router  # noqa: E402
+app.include_router(schema_lifecycle_router, prefix="/api")
 install_context_prompt()
 from backend.grounded_response import install_grounded_response  # noqa: E402
 install_grounded_response()
