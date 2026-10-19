@@ -18,22 +18,22 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_LOG = ROOT / "pneuma-seeker/src/pneuma_seeker/main.out"
+DEFAULT_LOG = ROOT / "main.out"
 _OVERALL = re.compile(r"\[(\w+)\] \[OVERALL PROFILING\] Total Input tokens: (\d+), Total Output tokens: (\d+)")
 _MEM_CTX = re.compile(r"Memory context: (.*)")
 
 
 def _read_env() -> dict:
-    env = {}
-    for line in (ROOT / "pneuma-seeker" / ".env").read_text().splitlines():
-        if "=" in line and not line.lstrip().startswith("#"):
-            k, v = line.split("=", 1)
-            env[k.strip()] = v.strip()
-    return env
+    from dotenv import dotenv_values
+    path = ROOT / ".env"
+    if not path.exists():
+        path = ROOT / "pneuma-seeker" / ".env"
+    return dotenv_values(path)
+
 
 
 class PneumaClient:
-    def __init__(self, base_url: str = "http://localhost:8000", log_path: Path = DEFAULT_LOG):
+    def __init__(self, base_url: str = "http://localhost:8001", log_path: Path = DEFAULT_LOG):
         self.base = base_url.rstrip("/")
         self.log_path = Path(log_path)
         self._token: str | None = None
@@ -64,6 +64,9 @@ class PneumaClient:
 
     def usage_since(self, offset: int, wait_s: float = 10.0) -> dict:
         """Parse the log after offset; the Conductor OVERALL line may be written only after done, so wait up to wait_s seconds."""
+        if not self.log_path.exists():
+            return {"input_tokens": None, "output_tokens": None, "by_component": {},
+                    "memory_context": None, "available": False}
         deadline = time.time() + wait_s
         while True:
             with open(self.log_path, "rb") as f:
@@ -88,19 +91,27 @@ class PneumaClient:
 
     # ---- send chat
     def chat(self, dataset_name: str, message: str, chat_id: str | None = None,
-             use_memory: bool = False, plan_mode: bool = False, timeout_s: int = 900) -> dict:
+             use_memory: bool = False, plan_mode: bool = False, timeout_s: int = 900,
+             experiment_run_id: str | None = None, task_id: str | None = None) -> dict:
         """Send one turn and wait until done. Returns {chat_id, lines, assistant_text, plan_text, elapsed_s, usage, finished}.
 
         lines holds the full JSON of every line in the stream (including log / heartbeat / plan / assistant / done).
         """
-        chat_id = chat_id or f"c-{uuid.uuid4().hex[:12]}"
+        if experiment_run_id and not task_id:
+            raise ValueError("task_id is required for experimental chat")
+        chat_id = chat_id if experiment_run_id else chat_id or f"c-{uuid.uuid4().hex[:12]}"
+        path = f"/api/experiments/runs/{experiment_run_id}/chat" if experiment_run_id else "/api/chat/"
+        payload = ({"chat_id": chat_id, "task_id": task_id, "message": message, "plan_mode": plan_mode}
+                   if experiment_run_id else {"chat_id": chat_id, "dataset_name": dataset_name, "message": message,
+                                              "use_memory": use_memory, "plan_mode": plan_mode})
+        experiment_turn_id = None
+        conversation_turn_id = None
         offset = self._log_offset()
         t0 = time.time()
         lines, finished = [], False
         with requests.post(
-            f"{self.base}/api/chat/", headers=self._headers(), stream=True, timeout=(30, timeout_s),
-            json={"chat_id": chat_id, "dataset_name": dataset_name, "message": message,
-                  "use_memory": use_memory, "plan_mode": plan_mode},
+            f"{self.base}{path}", headers=self._headers(), stream=True, timeout=(30, timeout_s),
+            json=payload,
         ) as r:
             r.raise_for_status()
             for raw in r.iter_lines(decode_unicode=True):
@@ -111,9 +122,16 @@ class PneumaClient:
                 except json.JSONDecodeError:
                     obj = {"sender": "unparsed", "text": raw, "time_stamp": None}
                 lines.append(obj)
+                if obj.get("sender") in ("experiment", "conversation_log"):
+                    conversation_turn_id = obj["turn_id"]
+                    chat_id = obj["chat_id"]
+                if obj.get("sender") == "experiment":
+                    chat_id = obj["chat_id"]
+                    experiment_turn_id = obj["turn_id"]
                 if obj.get("sender") == "done":
                     finished = True
-                    break
+                    if not experiment_run_id and not conversation_turn_id:
+                        break
                 if time.time() - t0 > timeout_s:
                     break
         elapsed = time.time() - t0
@@ -121,6 +139,8 @@ class PneumaClient:
         plans = [o["text"] for o in lines if o.get("sender") == "plan"]
         return {
             "chat_id": chat_id, "lines": lines, "finished": finished,
+            "conversation_turn_id": conversation_turn_id,
+            "experiment_run_id": experiment_run_id, "experiment_turn_id": experiment_turn_id,
             "assistant_text": asst[-1] if asst else "", "all_assistant": asst,
             "plan_text": plans[-1] if plans else "", "elapsed_s": round(elapsed, 2),
             "usage": self.usage_since(offset),
@@ -138,3 +158,18 @@ class PneumaClient:
 
     def dataset_tables(self, dataset_name: str) -> list[str]:
         return self._get(f"/api/chat/dataset_tables/{dataset_name}")["tables"]
+
+    def create_experiment(self, condition: str, domain: str, settings: dict | None = None, max_turns: int = 15) -> dict:
+        response = requests.post(f"{self.base}/api/experiments/runs",headers=self._headers(),timeout=30,
+                                 json={"condition":condition,"domain":domain,"max_turns":max_turns,"settings":settings or {}})
+        response.raise_for_status()
+        return response.json()
+
+    def experiment_turn(self, turn_id: str) -> dict:
+        return self._get(f"/api/experiments/turns/{turn_id}")
+
+    def evaluate_experiment_turn(self, turn_id: str, evaluation: dict) -> dict:
+        response = requests.post(f"{self.base}/api/experiments/turns/{turn_id}/evaluations",headers=self._headers(),
+                                 timeout=30,json=evaluation)
+        response.raise_for_status()
+        return response.json()

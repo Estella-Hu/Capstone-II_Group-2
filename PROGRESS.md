@@ -118,3 +118,18 @@ Format:
 - Results: The supplied-memory event identified the stored source session. Execution logs and independent CSV counting confirmed 15,388 samples, 738 violations, and 4.796%. The user observed an off-condition clarification request and an on-condition computed answer for a reference to the previous scope. Final checks passed: 422 UI tests, TypeScript type checking, and 10 live backend/response-guard tests. Staged changes passed credential scanning.
 - Limitations: This is one development comparison, not aggregate evidence of improved accuracy. The numeric guard is conservative and does not certify scope, semantic correctness, or invented nonnumeric claims.
 - Next: Repeat fresh-chat comparisons with held-out tasks and user-defined scopes, keeping response safeguards constant across experimental conditions.
+
+## [2026-10-18] Opt-in experiment evidence logging
+- Added `experiment_runs`, `experiment_turns`, and `experiment_evaluations` to the existing PostgreSQL database using additive startup migrations.
+- Added authenticated run creation, bounded multi-turn experiment chat, owner-scoped evidence retrieval/JSONL export, and append-only evaluation records.
+- Captured selected memory snapshots before execution, actual memory prompt construction, per-turn action inputs/results/errors, planning transcripts, and final T/S/provenance when available. No automatic misuse or convergence verdict is inferred from retrieval or successful execution.
+- Preserved failed/empty/disconnected turns, separated ordinary chat and experimental namespaces, and excluded experiment tables from memory retrieval.
+- Extended the Python client with explicit experiment support; full multi-turn simulation and an experiment UI are not included.
+- Validation: 21 distinct tests passed across the audit, trace, client, and numeric-guard suites; affected disconnect/error paths were rerun after cleanup changes. Live tests used temporary database records and mocked model execution, with no paid inference. Staged credentials scanning passed. See docs/EXPERIMENT_LOGGING.md for evidence limits, reproducibility controls and usage.
+
+## [2026-10-18] Universal conversation logging, separate from Schema Memory
+- Corrected logging scope: every authenticated UI/direct API conversation now uses the same audit capture, including memory off, plan replies and errors; formal experiments remain optional metadata.
+- Renamed the existing experiment turn table to `conversation_turns` in place and made run/task IDs optional, preserving existing turn IDs and evaluation FKs. Added owner-scoped listing, evidence retrieval and JSONL export for general conversations.
+- Moved PostgreSQL connection setup into an independent shared database module. Memory storage and audit storage are separate; neither chat-log rows nor evaluations are included in memory retrieval.
+- Existing unrelated local UI changes are intentionally excluded from this branch commit.
+- Validation: 27 distinct tests passed across the existing audit/trace/guard/client checks and new UI/API, plan-response, owner-export and migration checks. No paid model calls were made.

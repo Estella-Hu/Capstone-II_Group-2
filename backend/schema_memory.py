@@ -2,14 +2,13 @@
 from typing import Any, Literal
 from uuid import UUID, uuid4
 
-import psycopg
-from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from pneuma_seeker.routers.auth import get_current_user
 from pneuma_seeker.services.db.users.models import UserRecord
+from backend.database import connect
 from pneuma_seeker.shared.config import Config
 
 router = APIRouter(prefix="/schema-memory", tags=["Schema Memory"])
@@ -32,15 +31,6 @@ class SchemaMemoryInput(BaseModel):
     user_definitions: dict[str, Any] = Field(default_factory=dict)
     run_id: str | None = Field(default=None, max_length=200)
 
-
-def connect():
-    config = Config()
-    return psycopg.connect(
-        host=config.POSTGRES_HOST, port=config.POSTGRES_PORT,
-        dbname=config.POSTGRES_DB, user=config.POSTGRES_USER,
-        password=config.POSTGRES_PASSWORD, connect_timeout=15,
-        row_factory=dict_row,
-    )
 
 
 def init_db():

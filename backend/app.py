@@ -36,6 +36,7 @@ from backend.schema_chat import install_context_prompt, router as schema_chat_ro
 async def lifespan(application):
     async with upstream_lifespan(application):
         init_db()
+        init_experiment_db()
         yield
 
 
@@ -47,3 +48,13 @@ install_context_prompt()
 from backend.grounded_response import install_grounded_response  # noqa: E402
 install_grounded_response()
 app.include_router(schema_chat_router, prefix="/api")
+
+from backend.experiment_logging import init_db as init_experiment_db, router as experiment_router  # noqa: E402
+from backend.experiment_trace import install_execution_trace, install_prompt_trace  # noqa: E402
+install_execution_trace()
+install_prompt_trace()
+app.include_router(experiment_router, prefix="/api")
+
+from backend.conversation_logging import install_chat_logging, router as conversation_log_router  # noqa: E402
+app.include_router(conversation_log_router, prefix="/api")
+install_chat_logging(app)
