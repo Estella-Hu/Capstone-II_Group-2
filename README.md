@@ -22,3 +22,9 @@ See [the Neon setup guide](docs/NEON_SETUP.md) and [credential-free connection t
 
 ## Schema Memory storage extension
 See [Schema Memory setup and API](docs/SCHEMA_MEMORY.md). Run `python -m uvicorn backend.app:app --host 127.0.0.1 --port 8001` from this repository with the upstream dependencies installed and the local `.env` configured. The extension preserves upstream datasets and indices and adds user-scoped storage only.
+
+### Experiment evidence logging
+
+For owner-scoped, opt-in PostgreSQL logging of all experimental turns, memory
+snapshots, execution evidence, and append-only evaluations, see
+[Experiment Logging](docs/EXPERIMENT_LOGGING.md). Ordinary UI chat remains separate.

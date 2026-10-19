@@ -74,7 +74,12 @@ def install_context_prompt():
     original = ConductorPromptFactory.get_sys_prompt
     @wraps(original)
     def contextual_prompt(self):
-        return original(self) + format_context(memory_context.get())
+        from backend.experiment_trace import trace_context, clean
+        context = format_context(memory_context.get())
+        trace = trace_context.get()
+        if trace is not None:
+            trace["schema_context"] = clean(context)
+        return original(self) + context
     ConductorPromptFactory.get_sys_prompt = contextual_prompt
 
 
@@ -88,6 +93,8 @@ async def chat(request: Request, user: UserRecord = Depends(get_current_user)):
     enabled = body.get("use_schema_memory") is True
     session_id = body.get("chat_id", "default_chat")
     entries = retrieve(user.user_id, domain, query, session_id) if enabled else []
+    from backend.experiment_trace import record_memories
+    record_memories(entries, format_context(entries))
     record_retrieval(user.user_id, session_id, entries)
     response = await upstream_chat(request, user)
     upstream_stream = response.body_iterator
