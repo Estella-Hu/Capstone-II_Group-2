@@ -126,3 +126,10 @@ Format:
 - Preserved failed/empty/disconnected turns, separated ordinary chat and experimental namespaces, and excluded experiment tables from memory retrieval.
 - Extended the Python client with explicit experiment support; full multi-turn simulation and an experiment UI are not included.
 - Validation: 21 distinct tests passed across the audit, trace, client, and numeric-guard suites; affected disconnect/error paths were rerun after cleanup changes. Live tests used temporary database records and mocked model execution, with no paid inference. Staged credentials scanning passed. See docs/EXPERIMENT_LOGGING.md for evidence limits, reproducibility controls and usage.
+
+## [2026-10-18] Universal conversation logging, separate from Schema Memory
+- Corrected logging scope: every authenticated UI/direct API conversation now uses the same audit capture, including memory off, plan replies and errors; formal experiments remain optional metadata.
+- Renamed the existing experiment turn table to `conversation_turns` in place and made run/task IDs optional, preserving existing turn IDs and evaluation FKs. Added owner-scoped listing, evidence retrieval and JSONL export for general conversations.
+- Moved PostgreSQL connection setup into an independent shared database module. Memory storage and audit storage are separate; neither chat-log rows nor evaluations are included in memory retrieval.
+- Existing unrelated local UI changes are intentionally excluded from this branch commit.
+- Validation: 27 distinct tests passed across the existing audit/trace/guard/client checks and new UI/API, plan-response, owner-export and migration checks. No paid model calls were made.

@@ -54,3 +54,7 @@ from backend.experiment_trace import install_execution_trace, install_prompt_tra
 install_execution_trace()
 install_prompt_trace()
 app.include_router(experiment_router, prefix="/api")
+
+from backend.conversation_logging import install_chat_logging, router as conversation_log_router  # noqa: E402
+app.include_router(conversation_log_router, prefix="/api")
+install_chat_logging(app)

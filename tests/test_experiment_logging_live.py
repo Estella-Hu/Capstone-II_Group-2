@@ -15,6 +15,7 @@ from starlette.responses import StreamingResponse
 from backend.app import app
 from backend import schema_chat
 from backend import experiment_logging as audit
+from backend import conversation_logging as conversations
 from backend.experiment_trace import record_memories, trace_context
 from backend.schema_memory import connect
 from pneuma_seeker.routers.auth import get_current_user
@@ -36,7 +37,7 @@ def client(monkeypatch):
     monkeypatch.setattr(audit,'require_dataset_access',lambda *args:None)
     async def state(*args):
         return {'final_state':{'state':{'is_S_executed':False}},'state_scope':'test'}
-    monkeypatch.setattr(audit,'final_state',state)
+    monkeypatch.setattr(conversations,'final_state',state)
     try:
         with TestClient(app) as c:
             yield c,current,users
@@ -218,3 +219,102 @@ def test_closing_nested_schema_stream_resets_both_contexts(client,monkeypatch):
         assert trace_context.get() is None
         assert schema_chat.memory_context.get()==[]
     anyio.run(interrupted)
+
+
+@pytest.mark.parametrize('enabled',[False,True])
+def test_regular_schema_ui_is_always_logged_without_run(client,monkeypatch,enabled):
+    c,current,users=client
+    monkeypatch.setattr(schema_chat,'require_dataset_access',lambda *args:None)
+    monkeypatch.setattr(schema_chat,'record_retrieval',lambda *args:None)
+    memory=dict(memory_id=uuid4(),session_id='previous',question='beach',intent_summary='Marine only',
+                target_schema={'T':{}},script='SELECT 1',user_definitions={})
+    monkeypatch.setattr(schema_chat,'retrieve',lambda *args:[memory])
+    async def upstream(request,user):
+        async def events():
+            yield '{"sender":"assistant","text":"answer"}\n'
+        return StreamingResponse(events())
+    monkeypatch.setattr(schema_chat,'upstream_chat',upstream)
+    session='ui-'+uuid4().hex
+    for number in (1,2):
+        response=c.post('/api/schema-memory/chat',json={'chat_id':session,'dataset_name':'environment','message':'same scope','use_schema_memory':enabled,'use_memory':False})
+        assert response.status_code==200,response.text
+        meta=json.loads(response.text.splitlines()[0])
+        assert meta['sender']=='conversation_log'
+        row=c.get(f'/api/conversation-logs/turns/{meta["turn_id"]}').json()
+        assert row['run_id'] is None
+        assert row['turn_number']==number
+        assert row['status']=='completed'
+        assert row['request_settings']['schema_effective'] is enabled
+        assert len(row['memory_snapshot']['schema_memories'])==(1 if enabled else 0)
+    listed=c.get('/api/conversation-logs/turns',params={'session_id':session}).json()['items']
+    assert len(listed)==2
+    exported=c.get('/api/conversation-logs/export',params={'session_id':session})
+    assert len(exported.text.splitlines())==2
+    current[0]=users[1]
+    assert c.get(f'/api/conversation-logs/turns/{meta["turn_id"]}').status_code==404
+    assert c.get('/api/conversation-logs/turns',params={'session_id':session}).json()['items']==[]
+    assert c.get('/api/conversation-logs/export',params={'session_id':session}).text==''
+
+
+def test_original_chat_api_is_logged_with_memory_off(client,monkeypatch):
+    from types import SimpleNamespace
+    from pneuma_seeker.routers import chat as upstream
+    from pneuma_seeker.services.core.conductor.models import ConductorResponse,ConductorResponseType
+    c,_,_=client
+    class Session:
+        def set_dataset_name(self,*args):pass
+        def persist_session(self,*args):pass
+        def chat(self,*args,**kwargs):
+            yield ConductorResponse(type=ConductorResponseType.FINAL_RESPONSE,message='plain API answer')
+    async def get_session(*args):return Session()
+    monkeypatch.setattr(upstream.session_manager,'get_chat_session_async',get_session)
+    monkeypatch.setattr(upstream,'require_dataset_access',lambda *args:None)
+    monkeypatch.setattr(upstream.config,'ENABLE_MEMORY_PROFILING',False)
+    response=c.post('/api/chat/',json={'chat_id':'api-'+uuid4().hex,'dataset_name':'environment','message':'question','use_memory':False})
+    assert response.status_code==200,response.text
+    meta=json.loads(response.text.splitlines()[0])
+    row=c.get(f'/api/conversation-logs/turns/{meta["turn_id"]}').json()
+    assert row['status']=='completed'
+    assert row['response']=='plain API answer'
+    assert row['memory_snapshot']['schema_memories']==[]
+    assert row['request_settings']['knowledge_effective'] is False
+
+
+def test_plan_reply_is_logged_without_claiming_calculation(client,monkeypatch):
+    c,_,_=client
+    monkeypatch.setattr(schema_chat,'require_dataset_access',lambda *args:None)
+    monkeypatch.setattr(schema_chat,'record_retrieval',lambda *args:None)
+    async def upstream(*args):
+        async def events():yield '{"sender":"plan","text":"Proposed scope"}\n'
+        return StreamingResponse(events())
+    monkeypatch.setattr(schema_chat,'upstream_chat',upstream)
+    response=c.post('/api/schema-memory/chat',json={'chat_id':'plan-'+uuid4().hex,'dataset_name':'environment','message':'plan only','plan_mode':True,'use_schema_memory':False})
+    meta=json.loads(response.text.splitlines()[0])
+    row=c.get(f'/api/conversation-logs/turns/{meta["turn_id"]}').json()
+    assert row['status']=='completed'
+    assert row['response']=='Proposed scope'
+    assert row['execution_evidence']['response_kind']=='plan'
+    assert row['execution_evidence']['executions']==[]
+
+
+def test_legacy_turn_migration_preserves_ids_and_evaluation_foreign_keys():
+    schema='audit_migration_'+uuid4().hex
+    user='test-user';run=uuid4();turn=uuid4()
+    with connect() as conn:
+        conn.execute(f'CREATE SCHEMA "{schema}"')
+        conn.execute(f'SET LOCAL search_path TO "{schema}"')
+        conn.execute('CREATE TABLE users(user_id varchar PRIMARY KEY)')
+        conn.execute('CREATE TABLE experiment_runs(run_id uuid,user_id varchar,UNIQUE(run_id,user_id))')
+        conn.execute('CREATE TABLE experiment_turns (LIKE public.conversation_turns INCLUDING ALL)')
+        conn.execute('ALTER TABLE experiment_turns ALTER COLUMN run_id SET NOT NULL, ALTER COLUMN task_id SET NOT NULL')
+        conn.execute('INSERT INTO users VALUES (%s)',(user,))
+        conn.execute('INSERT INTO experiment_runs VALUES (%s,%s)',(run,user))
+        conn.execute('''INSERT INTO experiment_turns(turn_id,run_id,user_id,session_id,task_id,turn_number,question)
+            VALUES (%s,%s,%s,'old','q',1,'preserved question')''',(turn,run,user))
+        conn.execute('CREATE TABLE old_evaluations(turn_id uuid REFERENCES experiment_turns(turn_id))')
+        conn.execute('INSERT INTO old_evaluations VALUES (%s)',(turn,))
+        conversations.init_conversations(conn)
+        assert conn.execute('SELECT question FROM conversation_turns WHERE turn_id=%s',(turn,)).fetchone()['question']=='preserved question'
+        assert conn.execute('SELECT COUNT(*) AS n FROM old_evaluations JOIN conversation_turns USING(turn_id)').fetchone()['n']==1
+        assert conn.execute("SELECT to_regclass('experiment_turns') AS old").fetchone()['old'] is None
+        conn.execute(f'DROP SCHEMA "{schema}" CASCADE')

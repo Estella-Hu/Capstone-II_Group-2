@@ -1,4 +1,4 @@
-# Experiment audit logging
+# Conversation logging and experiment evaluation
 
 This feature records evidence for correctness, convergence, and memory-misuse
 assessment. It does **not** automatically judge intent, correctness, convergence,
@@ -6,18 +6,30 @@ or whether a memory caused an error. Lifecycle `converged_count` is unrelated.
 
 ## Storage and scope
 
-The existing PostgreSQL database receives three additive tables at backend startup:
+The existing PostgreSQL database uses three tables, independent of Schema Memory:
 
 | Table | Contents |
 | --- | --- |
 | `experiment_runs` | Owner, condition, domain, turn cap, requested settings, actual server configuration, source hashes, timestamp |
-| `experiment_turns` | Question, task/session/turn IDs, final answer, streamed events, memory snapshots, execution evidence, status, errors, timestamps |
+| `conversation_turns` | Question, task/session/turn IDs, final answer, streamed events, memory snapshots, execution evidence, status, errors, timestamps |
 | `experiment_evaluations` | Append-only correctness/convergence/misuse assessments, evaluator/version, rationale, structured evidence and metrics |
 
-Ordinary UI chat is **not** logged into these tables. Use the opt-in experiment
-endpoint below for **all** trial conditions, including memory off. No trial is
-silently sampled out based on success. A question is committed before retrieval
-or model execution. The experiment tables are never queried by Schema Memory.
+**Every authenticated conversation request is logged automatically**, including
+ordinary UI traffic, direct API calls and experiments, with either memory on or
+off. The logger wraps `/api/chat/` and `/api/schema-memory/chat`; experiment calls
+use the same capture layer without double logging. No UI opt-in, `run_id`, memory
+save action, or successful calculation is required. General logs have a nullable
+`run_id`; formal experiments link to their configuration. Plan-only replies are
+also recorded as completed replies, never automatically as converged analyses.
+Unauthorized/non-chat requests and invalid JSON rejected before chat dispatch are
+not conversation turns. Requests rejected as overlapping active sessions cannot
+start another turn.
+
+A question is committed before retrieval or model execution. The log tables are
+never searched as memories. The old `experiment_turns` table is renamed in place
+to `conversation_turns`; existing rows, IDs and evaluation references are retained.
+UI chat deletion and Schema Memory removal do not delete these records. Account
+deletion cascades to its logs through the owner foreign key.
 
 Snapshots retain the retrieved record's question, intent, T, truncated S (the same
 12,000-character limit used by the prompt), definitions, source, rank, score and
@@ -45,6 +57,9 @@ from authentication, never trusted from a request body. Other owners receive 404
 Dataset access is checked on creation and execution. Experiment conditions are
 assigned by the run and cannot be overridden per turn.
 
+- `GET /api/conversation-logs/turns?session_id=...&limit=50&offset=0`: paginated owner-scoped conversation listing.
+- `GET /api/conversation-logs/turns/{turn_id}`: full evidence for any logged UI/API turn.
+- `GET /api/conversation-logs/export?session_id=...`: owner-scoped JSONL, optionally filtered by session.
 - `POST /api/experiments/runs`: `{ "condition": "schema_memory", "domain": "environment", "max_turns": 15, "settings": { "prompt_version": "v1" } }`
 - `POST /api/experiments/runs/{run_id}/chat`: `{ "task_id": "q1", "message": "Use the same scope as last time." }`
 - `GET /api/experiments/runs/{run_id}`: run metadata and all turn identifiers/statuses.
@@ -56,7 +71,12 @@ Conditions: `no_memory`, `knowledge_store`, `schema_memory`, `both`.
 Knowledge conditions are rejected with 409 if the backend disables Knowledge Store;
 the endpoint never silently substitutes another condition or changes global switches.
 
-The first NDJSON event has sender `experiment` and contains `run_id`, `turn_id`,
+Every ordinary chat starts with a `conversation_log` NDJSON event containing
+`turn_id`, `chat_id`, and `turn_number`. The existing UI ignores this metadata
+without changing the chat flow. Ordinary requests retain effective memory settings,
+model, endpoint, dataset, and plan mode in `request_settings`.
+
+For explicit experiments, the first NDJSON event has sender `experiment` and contains `run_id`, `turn_id`,
 `chat_id`, and `turn_number`. Use the returned `chat_id` for the next turn of the
 same task. Omit it to start a fresh task session. Existing UI sessions cannot be
 used: experimental chats have a run-specific namespace. A session cannot change
@@ -106,8 +126,8 @@ evidence = client.experiment_turn(first["experiment_turn_id"])
 Credentials come from the ignored team `.env`, with the original upstream `.env`
 as a fallback; tokens stay in process memory. Clients must drain the entire
 response even after an upstream `done` event so evidence finalization completes.
-The existing single-turn runner does not automatically opt into logging; use the
-client's explicit experiment arguments. A full simulated-user 15-turn evaluation
+The existing single-turn runner is also automatically logged through the regular
+chat endpoint. Use explicit experiment arguments to attach controlled run settings. A full simulated-user 15-turn evaluation
 runner and automatic misuse judge remain future work.
 
 ## Failures, reproducibility, and limits

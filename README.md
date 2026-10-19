@@ -25,6 +25,6 @@ See [Schema Memory setup and API](docs/SCHEMA_MEMORY.md). Run `python -m uvicorn
 
 ### Experiment evidence logging
 
-For owner-scoped, opt-in PostgreSQL logging of all experimental turns, memory
-snapshots, execution evidence, and append-only evaluations, see
-[Experiment Logging](docs/EXPERIMENT_LOGGING.md). Ordinary UI chat remains separate.
+For automatic, owner-scoped PostgreSQL logging of every UI/API conversation,
+memory snapshots, execution evidence, and separate experiment evaluations, see
+[Experiment Logging](docs/EXPERIMENT_LOGGING.md). Logs are independent of Schema Memory.

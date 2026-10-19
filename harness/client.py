@@ -105,6 +105,7 @@ class PneumaClient:
                    if experiment_run_id else {"chat_id": chat_id, "dataset_name": dataset_name, "message": message,
                                               "use_memory": use_memory, "plan_mode": plan_mode})
         experiment_turn_id = None
+        conversation_turn_id = None
         offset = self._log_offset()
         t0 = time.time()
         lines, finished = [], False
@@ -121,12 +122,15 @@ class PneumaClient:
                 except json.JSONDecodeError:
                     obj = {"sender": "unparsed", "text": raw, "time_stamp": None}
                 lines.append(obj)
+                if obj.get("sender") in ("experiment", "conversation_log"):
+                    conversation_turn_id = obj["turn_id"]
+                    chat_id = obj["chat_id"]
                 if obj.get("sender") == "experiment":
                     chat_id = obj["chat_id"]
                     experiment_turn_id = obj["turn_id"]
                 if obj.get("sender") == "done":
                     finished = True
-                    if not experiment_run_id:
+                    if not experiment_run_id and not conversation_turn_id:
                         break
                 if time.time() - t0 > timeout_s:
                     break
@@ -135,6 +139,7 @@ class PneumaClient:
         plans = [o["text"] for o in lines if o.get("sender") == "plan"]
         return {
             "chat_id": chat_id, "lines": lines, "finished": finished,
+            "conversation_turn_id": conversation_turn_id,
             "experiment_run_id": experiment_run_id, "experiment_turn_id": experiment_turn_id,
             "assistant_text": asst[-1] if asst else "", "all_assistant": asst,
             "plan_text": plans[-1] if plans else "", "elapsed_s": round(elapsed, 2),

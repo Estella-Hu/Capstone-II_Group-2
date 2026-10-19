@@ -5,7 +5,7 @@ import re
 from contextvars import ContextVar
 from functools import wraps
 
-trace_context = ContextVar("experiment_trace", default=None)
+trace_context = ContextVar("conversation_trace", default=None)
 
 
 def clean(value):
