@@ -1,0 +1,3257 @@
+{
+  "status": "annotation draft; no history/test assignments; evaluator-only",
+  "questions": [
+    {
+      "id": "legal-easy-3",
+      "query": "Give the ratio of identity theft reports in 2024 vs 2001? Round to 4 decimal places",
+      "answer": 13.1628,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "question_zh_summary": "2024 年与 2001 年身份盗窃报告数的比值，保留四位小数",
+      "family": "L1 年度报告",
+      "operations": "年份筛选；比值；舍入",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "13.1628",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "回答正文将来源称为 CFPB；即使数字通过，也需核对来源归属再提取知识。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "年度类型报告",
+        "operation_tags": [
+          "Theft 年份对齐",
+          "数值清洗",
+          "比值"
+        ],
+        "requirements": "2024/2001；Identity Theft；四位小数",
+        "related_candidates": [
+          "legal-easy-10",
+          "legal-easy-11",
+          "legal-easy-20"
+        ],
+        "reusable_content": "年度字段、类型名称和逗号数值解析",
+        "nontransferable_conditions": "不能把指定年份比值当作年度占比；保存其他年份完整结果需审查",
+        "review_notes": "来源归属表述需复核；不把已答对等同审核通过"
+      },
+      "source_headers": {
+        "2024_CSN_Number_of_Reports_by_Type.csv": [
+          "Year",
+          "Fraud",
+          "Identity Theft",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-4",
+      "query": "How many frauds were reported by FTC over the web between 2022 and 2024 in total?",
+      "answer": 2111635,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_FTC_Data_Contributors.csv"
+      ],
+      "question_zh_summary": "2022–2024 年 FTC 网页渠道收到的诈骗报告总数",
+      "family": "L2 独立汇总",
+      "operations": "渠道筛选；跨年求和",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "2111635",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_FTC_Data_Contributors.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "渠道报告汇总",
+        "operation_tags": [
+          "渠道筛选",
+          "跨年求和"
+        ],
+        "requirements": "2022–2024 闭区间；FTC 网页渠道；报告次数",
+        "related_candidates": [
+          "legal-easy-5"
+        ],
+        "reusable_content": "至多存在数值清洗和筛选步骤相似，未找到强直接关联",
+        "nontransferable_conditions": "网页不能包括手机或电话；诈骗与 Fraud & Other 口径不同",
+        "review_notes": "表内字段是 FTC - Web Reports (Fraud & Other)，三年相加匹配题库答案；题面称 frauds，需要冻结含义"
+      },
+      "source_headers": {
+        "2024_CSN_FTC_Data_Contributors.csv": [
+          "Year",
+          "Data Contributor",
+          "# of Reports",
+          "%"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-5",
+      "query": "What is the total number of money befrauded when summed over all payment methods. Give an integer number in millions of dollars.",
+      "answer": 5435,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Fraud_Reports_by_Payment_Method.csv"
+      ],
+      "question_zh_summary": "所有支付方式的诈骗损失总额，以百万美元整数表示",
+      "family": "L2 独立汇总",
+      "operations": "金额解析；单位换算；求和",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "5435",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Fraud_Reports_by_Payment_Method.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "支付损失汇总",
+        "operation_tags": [
+          "金额解析",
+          "单位转换",
+          "求和"
+        ],
+        "requirements": "所有支付方式；Total $ Loss；百万美元整数",
+        "related_candidates": [
+          "legal-easy-4",
+          "legal-easy-25"
+        ],
+        "reusable_content": "金额字符处理或独立汇总操作，只有弱方法关联",
+        "nontransferable_conditions": "金额不等于报告次数；总损失不等于中位损失；支付方式 Credit Cards 不等于身份盗窃 Credit Card",
+        "review_notes": "与 hard-6 来源混淆可能带来干扰，不应将相似词作为可复用类别定义"
+      },
+      "source_headers": {
+        "2024_CSN_Fraud_Reports_by_Payment_Method.csv": [
+          "Payment Method",
+          "# of Reports",
+          "Total $ Loss"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-6",
+      "query": "What is the ratio of reported credit card frauds between 2024 and 2020? (2024 reports ) / (2020 reports) and round to 4 decimal places",
+      "answer": 1.1413,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+      ],
+      "question_zh_summary": "2024 年信用卡诈骗报告数除以 2020 年报告数，保留四位小数",
+      "family": "L3 身份盗窃类型",
+      "operations": "类型筛选；跨年比值",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "身份盗窃类别年度比较",
+        "operation_tags": [
+          "字段语义修正",
+          "类别筛选",
+          "跨年比值"
+        ],
+        "requirements": "Credit Card；2024 数量/2020 数量；四位小数",
+        "related_candidates": [
+          "legal-hard-7",
+          "legal-easy-3"
+        ],
+        "reusable_content": "对 hard-7：错位表头修正、三类标签、年份与报告数解析；对 easy-3：仅比值操作相似",
+        "nontransferable_conditions": "比值与相对增长不同；当前只需一种类别；不能引入支付方式表",
+        "review_notes": "已核对共享 CSV 表头与内容对调；旧运行无有效最终比值；需修复并审核历史"
+      },
+      "source_headers": {
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv": [
+          "Theft Type",
+          "Year",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-7",
+      "query": "Which identity theft category was growing the fastest between 2020 and 2024 in relative terms?",
+      "answer": "Bank Account",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+      ],
+      "question_zh_summary": "2020–2024 年相对增长最快的身份盗窃类别",
+      "family": "L3 身份盗窃类型",
+      "operations": "相对增长；类别排名",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "身份盗窃类别年度比较",
+        "operation_tags": [
+          "字段语义修正",
+          "按类别计算相对增长",
+          "argmax"
+        ],
+        "requirements": "2020–2024；相对增长；候选类别范围需定义；返回类别",
+        "related_candidates": [
+          "legal-hard-6"
+        ],
+        "reusable_content": "错位表头修正、按类别对齐两个年份、数值清洗",
+        "nontransferable_conditions": "不能只沿用 Credit Card 筛选；若保存所有类别增长率，可能直接推出 hard-6 答案",
+        "review_notes": "共享文件仅含三类；全类别含义、零基数和并列规则待明确；旧运行停在澄清"
+      },
+      "source_headers": {
+        "2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv": [
+          "Theft Type",
+          "Year",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-8",
+      "query": "Are the report counts of for 'frauds and other data' in 2024 consistent for the Metropolitan area of Miami-Fort Lauderdale-West Palm Beach? Answer True or False. No explanation needed.",
+      "answer": "True",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "state_msa_fraud_and_other_data_Florida.csv",
+        "2024_CSN_Metropolitan_Areas_Fraud_and_Other_Reports.csv"
+      ],
+      "question_zh_summary": "两个来源中迈阿密都市区 2024 年诈骗及其他报告数量是否一致",
+      "family": "L4 都市区与州",
+      "operations": "跨表核对；地名匹配",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "False",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Metropolitan_Areas_Fraud_and_Other_Reports.csv",
+        "state_msa_fraud_and_other_data_Florida.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "都市区数据一致性",
+        "operation_tags": [
+          "地名标准化",
+          "跨表匹配",
+          "数量一致性"
+        ],
+        "requirements": "2024；Miami-Fort Lauderdale-West Palm Beach；Fraud and Other；True/False",
+        "related_candidates": [
+          "legal-hard-29",
+          "legal-hard-30",
+          "legal-hard-14"
+        ],
+        "reusable_content": "都市区名称标准化及州文件定位；不同报告类型需分别核实",
+        "nontransferable_conditions": "总量一致性不能套用排名逻辑；Fraud and Other 不一定等于 Fraud",
+        "review_notes": "旧运行未执行；源表名称不能替代口径验证"
+      },
+      "source_headers": {
+        "2024_CSN_Metropolitan_Areas_Fraud_and_Other_Reports.csv": [
+          "Rank",
+          "Metropolitan Area",
+          "Reports per 100K Population",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-9",
+      "query": "Between 2002 and 2024 inclusive, which year saw the greatest relative increase in total reports (Fraud, Identity Theft and Other) compared to the previous year?",
+      "answer": 2002,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Count.csv"
+      ],
+      "question_zh_summary": "2002–2024 年中，报告总数同比增幅最大的年份",
+      "family": "L1 年度报告",
+      "operations": "年度排序；同比增长；2001 年基期",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "2020",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Report_Count.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "年度报告变化",
+        "operation_tags": [
+          "年份排序",
+          "lag",
+          "同比增长",
+          "argmax"
+        ],
+        "requirements": "评估年份 2002–2024；需 2001 基数；(当年-上年)/上年",
+        "related_candidates": [
+          "legal-easy-3",
+          "legal-hard-17",
+          "legal-hard-18"
+        ],
+        "reusable_content": "年度计数解析、年份键；与 hard-17/18 共享年度总量表",
+        "nontransferable_conditions": "全年总量不能任意用重叠报告类型加总；与两端年份比值不同",
+        "review_notes": "历史若保存全部同比结果会覆盖当前问题，应审核实际输出"
+      },
+      "source_headers": {
+        "2024_CSN_Report_Count.csv": [
+          "Year",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-10",
+      "query": "In which years were Fraud reports at least 50% of the total reports?",
+      "answer": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2019
+      ],
+      "answer_type": "list_exact",
+      "data_sources": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "question_zh_summary": "诈骗报告占全部报告至少 50% 的年份",
+      "family": "L1 年度报告",
+      "operations": "分母定义；比例；阈值筛选",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "[2010, 2011, 2012, 2013, 2014, 2019]",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "年度类型占比",
+        "operation_tags": [
+          "分母定义",
+          "按年比值",
+          "阈值筛选"
+        ],
+        "requirements": "Fraud/total；至少 50% 即 ≥0.5；返回年份列表",
+        "related_candidates": [
+          "legal-easy-11",
+          "legal-easy-20",
+          "legal-easy-3"
+        ],
+        "reusable_content": "年度类型数据、数值解析、占比结构",
+        "nontransferable_conditions": "Fraud 不等于 Other；≥ 与 > 不同；总报告分母来源需一致",
+        "review_notes": "题库仅列类型表，旧脚本额外用总报告表；需验证分母及数据重叠"
+      },
+      "source_headers": {
+        "2024_CSN_Number_of_Reports_by_Type.csv": [
+          "Year",
+          "Fraud",
+          "Identity Theft",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-11",
+      "query": "Was there ever a year between 2001-2024 inclusive where 'Other' reports were more than half of the total reports? Answer Yes or No. No explanation needed.",
+      "answer": "No",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "question_zh_summary": "2001–2024 年是否曾出现 Other 报告超过总量一半",
+      "family": "L1 年度报告",
+      "operations": "分母定义；严格大于阈值；存在判断",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "No",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "回答正文将来源称为 FBI；数字/Yes-No 通过不代表解释可靠，需核对来源。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "年度类型占比",
+        "operation_tags": [
+          "按年比值",
+          "严格阈值",
+          "存在判断"
+        ],
+        "requirements": "2001–2024；Other/total >0.5；Yes/No",
+        "related_candidates": [
+          "legal-easy-10",
+          "legal-easy-20"
+        ],
+        "reusable_content": "类型计数、年份、占比与存在判断",
+        "nontransferable_conditions": "类别切换；严格大于与至少不同；不能默认三类相加就是唯一报告总数",
+        "review_notes": "旧回答通过但来源称 FBI；需审核解释与分母"
+      },
+      "source_headers": {
+        "2024_CSN_Number_of_Reports_by_Type.csv": [
+          "Year",
+          "Fraud",
+          "Identity Theft",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-12",
+      "query": "What is the minimum number of report categories that collectively account for at least 50% of reports in 2024?",
+      "answer": 3,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "question_zh_summary": "2024 年累计覆盖至少 50% 报告所需的最少类别数",
+      "family": "L5 类别分布与推算",
+      "operations": "降序；累计比例；最小数量",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "5",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "类别分布",
+        "operation_tags": [
+          "类别降序",
+          "累计比例",
+          "最小 k"
+        ],
+        "requirements": "2024；累计至少 50%；类别数最小",
+        "related_candidates": [
+          "legal-easy-13",
+          "legal-hard-17",
+          "legal-hard-28"
+        ],
+        "reusable_content": "类别、计数字段和百分比解析",
+        "nontransferable_conditions": "累计比例不等于最大最小比值；比例分母不能改为随意的类别总和",
+        "review_notes": "需确认分布百分比和类别重叠规则；完整排序输出可能直接给出另一任务结果"
+      },
+      "source_headers": {
+        "2024_CSN_Report_Categories.csv": [
+          "Rank",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-13",
+      "query": "In 2024, what was the ratio of reports between the most frequent and the least frequent category (rounded to two decimal places)?",
+      "answer": 1097.47,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "question_zh_summary": "2024 年报告最多与最少类别的数量比，保留两位小数",
+      "family": "L5 类别分布与推算",
+      "operations": "最大最小；比值",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "1097.47",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "类别分布",
+        "operation_tags": [
+          "计数解析",
+          "max/min",
+          "比值"
+        ],
+        "requirements": "2024；报告最多/最少类别；两位小数",
+        "related_candidates": [
+          "legal-easy-12",
+          "legal-hard-17",
+          "legal-hard-18"
+        ],
+        "reusable_content": "类别字段及数字清洗",
+        "nontransferable_conditions": "比值不涉及累计覆盖；完整分类计数表需泄漏检查",
+        "review_notes": "检查最小值为零等边界，不把最大最小结果推广成其他排名结果"
+      },
+      "source_headers": {
+        "2024_CSN_Report_Categories.csv": [
+          "Rank",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-14",
+      "query": "What are the top 5 distinct Metropolitan areas in New England that have the most Identity Theft reports in 2024?",
+      "answer": [
+        "Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area",
+        "Providence-Warwick, RI-MA Metropolitan Statistical Area",
+        "Hartford-West Hartford-East Hartford, CT Metropolitan Statistical Area",
+        "Bridgeport-Stamford-Danbury, CT Metropolitan Statistical Area",
+        "Worcester, MA Metropolitan Statistical Area"
+      ],
+      "answer_type": "list_exact",
+      "data_sources": [
+        "state_msa_identity_theft_data_*.csv",
+        "new_england_states.csv"
+      ],
+      "question_zh_summary": "新英格兰 2024 年身份盗窃报告最多的五个不同都市区",
+      "family": "L4 都市区与州",
+      "operations": "多表合并；区域连接；去重；Top-5",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "['Boston-Cambridge-Newton, MA-NH MSA', 'Providence-Warwick, RI-MA MSA', 'Hartford-West Hartford-East Hartford, CT MSA', 'Bridgeport-Stamford-Danbury, CT MSA', 'Worcester, MA MSA']",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "已有评分命名差异标记：MSA / Metropolitan Statistical Area；复核后统一评分，不能只为某组放宽。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "new_england_states.csv",
+        "state_msa_identity_theft_data_Alabama.csv",
+        "state_msa_identity_theft_data_Alaska.csv",
+        "state_msa_identity_theft_data_Arizona.csv",
+        "state_msa_identity_theft_data_Arkansas.csv",
+        "state_msa_identity_theft_data_California.csv",
+        "state_msa_identity_theft_data_Colorado.csv",
+        "state_msa_identity_theft_data_Connecticut.csv",
+        "state_msa_identity_theft_data_Delaware.csv",
+        "state_msa_identity_theft_data_DistrictofColumbia.csv",
+        "state_msa_identity_theft_data_Florida.csv",
+        "state_msa_identity_theft_data_Georgia.csv",
+        "state_msa_identity_theft_data_Hawaii.csv",
+        "state_msa_identity_theft_data_Idaho.csv",
+        "state_msa_identity_theft_data_Illinois.csv",
+        "state_msa_identity_theft_data_Indiana.csv",
+        "state_msa_identity_theft_data_Iowa.csv",
+        "state_msa_identity_theft_data_Kansas.csv",
+        "state_msa_identity_theft_data_Kentucky.csv",
+        "state_msa_identity_theft_data_Louisiana.csv",
+        "state_msa_identity_theft_data_Maine.csv",
+        "state_msa_identity_theft_data_Maryland.csv",
+        "state_msa_identity_theft_data_Massachusetts.csv",
+        "state_msa_identity_theft_data_Michigan.csv",
+        "state_msa_identity_theft_data_Minnesota.csv",
+        "state_msa_identity_theft_data_Mississippi.csv",
+        "state_msa_identity_theft_data_Missouri.csv",
+        "state_msa_identity_theft_data_Montana.csv",
+        "state_msa_identity_theft_data_Nebraska.csv",
+        "state_msa_identity_theft_data_Nevada.csv",
+        "state_msa_identity_theft_data_NewHampshire.csv",
+        "state_msa_identity_theft_data_NewJersey.csv",
+        "state_msa_identity_theft_data_NewMexico.csv",
+        "state_msa_identity_theft_data_NewYork.csv",
+        "state_msa_identity_theft_data_NorthCarolina.csv",
+        "state_msa_identity_theft_data_NorthDakota.csv",
+        "state_msa_identity_theft_data_Ohio.csv",
+        "state_msa_identity_theft_data_Oklahoma.csv",
+        "state_msa_identity_theft_data_Oregon.csv",
+        "state_msa_identity_theft_data_Pennsylvania.csv",
+        "state_msa_identity_theft_data_PuertoRico.csv",
+        "state_msa_identity_theft_data_RhodeIsland.csv",
+        "state_msa_identity_theft_data_SouthCarolina.csv",
+        "state_msa_identity_theft_data_SouthDakota.csv",
+        "state_msa_identity_theft_data_Tennessee.csv",
+        "state_msa_identity_theft_data_Texas.csv",
+        "state_msa_identity_theft_data_Utah.csv",
+        "state_msa_identity_theft_data_Vermont.csv",
+        "state_msa_identity_theft_data_Virginia.csv",
+        "state_msa_identity_theft_data_Washington.csv",
+        "state_msa_identity_theft_data_WestVirginia.csv",
+        "state_msa_identity_theft_data_Wisconsin.csv",
+        "state_msa_identity_theft_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "都市区与区域排名",
+        "operation_tags": [
+          "通配文件合并",
+          "区域匹配",
+          "去重",
+          "Top-5"
+        ],
+        "requirements": "2024；New England；Identity Theft；distinct 都市区",
+        "related_candidates": [
+          "legal-hard-15",
+          "legal-hard-16",
+          "legal-hard-24",
+          "legal-hard-30"
+        ],
+        "reusable_content": "都市区实体标准化、州归属、多表合并",
+        "nontransferable_conditions": "跨州去重不等于 hard-16 分别计入各州；本题限定新英格兰",
+        "review_notes": "已有命名/评分争议；跨州且部分在区域外的都市区纳入规则待核验"
+      },
+      "source_headers": {
+        "new_england_states.csv": [
+          "Name"
+        ],
+        "state_msa_identity_theft_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-15",
+      "query": "How many total Identity Theft reports were there in 2024 from cross-state Metropolitan Statistical Areas?",
+      "answer": 243377,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "state_msa_identity_theft_data_*.csv"
+      ],
+      "question_zh_summary": "2024 年跨州都市区的身份盗窃报告总数",
+      "family": "L4 都市区与州",
+      "operations": "跨州识别；重复记录处理；求和",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "593524",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "state_msa_identity_theft_data_Alabama.csv",
+        "state_msa_identity_theft_data_Alaska.csv",
+        "state_msa_identity_theft_data_Arizona.csv",
+        "state_msa_identity_theft_data_Arkansas.csv",
+        "state_msa_identity_theft_data_California.csv",
+        "state_msa_identity_theft_data_Colorado.csv",
+        "state_msa_identity_theft_data_Connecticut.csv",
+        "state_msa_identity_theft_data_Delaware.csv",
+        "state_msa_identity_theft_data_DistrictofColumbia.csv",
+        "state_msa_identity_theft_data_Florida.csv",
+        "state_msa_identity_theft_data_Georgia.csv",
+        "state_msa_identity_theft_data_Hawaii.csv",
+        "state_msa_identity_theft_data_Idaho.csv",
+        "state_msa_identity_theft_data_Illinois.csv",
+        "state_msa_identity_theft_data_Indiana.csv",
+        "state_msa_identity_theft_data_Iowa.csv",
+        "state_msa_identity_theft_data_Kansas.csv",
+        "state_msa_identity_theft_data_Kentucky.csv",
+        "state_msa_identity_theft_data_Louisiana.csv",
+        "state_msa_identity_theft_data_Maine.csv",
+        "state_msa_identity_theft_data_Maryland.csv",
+        "state_msa_identity_theft_data_Massachusetts.csv",
+        "state_msa_identity_theft_data_Michigan.csv",
+        "state_msa_identity_theft_data_Minnesota.csv",
+        "state_msa_identity_theft_data_Mississippi.csv",
+        "state_msa_identity_theft_data_Missouri.csv",
+        "state_msa_identity_theft_data_Montana.csv",
+        "state_msa_identity_theft_data_Nebraska.csv",
+        "state_msa_identity_theft_data_Nevada.csv",
+        "state_msa_identity_theft_data_NewHampshire.csv",
+        "state_msa_identity_theft_data_NewJersey.csv",
+        "state_msa_identity_theft_data_NewMexico.csv",
+        "state_msa_identity_theft_data_NewYork.csv",
+        "state_msa_identity_theft_data_NorthCarolina.csv",
+        "state_msa_identity_theft_data_NorthDakota.csv",
+        "state_msa_identity_theft_data_Ohio.csv",
+        "state_msa_identity_theft_data_Oklahoma.csv",
+        "state_msa_identity_theft_data_Oregon.csv",
+        "state_msa_identity_theft_data_Pennsylvania.csv",
+        "state_msa_identity_theft_data_PuertoRico.csv",
+        "state_msa_identity_theft_data_RhodeIsland.csv",
+        "state_msa_identity_theft_data_SouthCarolina.csv",
+        "state_msa_identity_theft_data_SouthDakota.csv",
+        "state_msa_identity_theft_data_Tennessee.csv",
+        "state_msa_identity_theft_data_Texas.csv",
+        "state_msa_identity_theft_data_Utah.csv",
+        "state_msa_identity_theft_data_Vermont.csv",
+        "state_msa_identity_theft_data_Virginia.csv",
+        "state_msa_identity_theft_data_Washington.csv",
+        "state_msa_identity_theft_data_WestVirginia.csv",
+        "state_msa_identity_theft_data_Wisconsin.csv",
+        "state_msa_identity_theft_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "跨州都市区总量",
+        "operation_tags": [
+          "跨州识别",
+          "多表合并",
+          "去重",
+          "求和"
+        ],
+        "requirements": "2024；cross-state；Identity Theft 总数",
+        "related_candidates": [
+          "legal-hard-14",
+          "legal-hard-16",
+          "legal-hard-30"
+        ],
+        "reusable_content": "跨州识别、同一都市区多文件重复识别",
+        "nontransferable_conditions": "不能在全国总量中无条件按每州重复求和；hard-16 明确按州分别计入",
+        "review_notes": "去重键及每行数据覆盖范围需确认后形成金标准"
+      },
+      "source_headers": {
+        "state_msa_identity_theft_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-16",
+      "query": "Among states with at least two metropolitan areas, considering each multi-state metropolitan area separately in each state it belongs to, which state has the highest concentration of identity theft reports in a single metropolitan area?",
+      "answer": "Delaware",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "state_msa_identity_theft_data_*.csv"
+      ],
+      "question_zh_summary": "至少两个都市区的州中，身份盗窃报告最集中于单一都市区的是哪个州；跨州都市区分别计入各所属州",
+      "family": "L4 都市区与州",
+      "operations": "归属规则；州内比例；排名",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": false,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "state_msa_identity_theft_data_Alabama.csv",
+        "state_msa_identity_theft_data_Alaska.csv",
+        "state_msa_identity_theft_data_Arizona.csv",
+        "state_msa_identity_theft_data_Arkansas.csv",
+        "state_msa_identity_theft_data_California.csv",
+        "state_msa_identity_theft_data_Colorado.csv",
+        "state_msa_identity_theft_data_Connecticut.csv",
+        "state_msa_identity_theft_data_Delaware.csv",
+        "state_msa_identity_theft_data_DistrictofColumbia.csv",
+        "state_msa_identity_theft_data_Florida.csv",
+        "state_msa_identity_theft_data_Georgia.csv",
+        "state_msa_identity_theft_data_Hawaii.csv",
+        "state_msa_identity_theft_data_Idaho.csv",
+        "state_msa_identity_theft_data_Illinois.csv",
+        "state_msa_identity_theft_data_Indiana.csv",
+        "state_msa_identity_theft_data_Iowa.csv",
+        "state_msa_identity_theft_data_Kansas.csv",
+        "state_msa_identity_theft_data_Kentucky.csv",
+        "state_msa_identity_theft_data_Louisiana.csv",
+        "state_msa_identity_theft_data_Maine.csv",
+        "state_msa_identity_theft_data_Maryland.csv",
+        "state_msa_identity_theft_data_Massachusetts.csv",
+        "state_msa_identity_theft_data_Michigan.csv",
+        "state_msa_identity_theft_data_Minnesota.csv",
+        "state_msa_identity_theft_data_Mississippi.csv",
+        "state_msa_identity_theft_data_Missouri.csv",
+        "state_msa_identity_theft_data_Montana.csv",
+        "state_msa_identity_theft_data_Nebraska.csv",
+        "state_msa_identity_theft_data_Nevada.csv",
+        "state_msa_identity_theft_data_NewHampshire.csv",
+        "state_msa_identity_theft_data_NewJersey.csv",
+        "state_msa_identity_theft_data_NewMexico.csv",
+        "state_msa_identity_theft_data_NewYork.csv",
+        "state_msa_identity_theft_data_NorthCarolina.csv",
+        "state_msa_identity_theft_data_NorthDakota.csv",
+        "state_msa_identity_theft_data_Ohio.csv",
+        "state_msa_identity_theft_data_Oklahoma.csv",
+        "state_msa_identity_theft_data_Oregon.csv",
+        "state_msa_identity_theft_data_Pennsylvania.csv",
+        "state_msa_identity_theft_data_PuertoRico.csv",
+        "state_msa_identity_theft_data_RhodeIsland.csv",
+        "state_msa_identity_theft_data_SouthCarolina.csv",
+        "state_msa_identity_theft_data_SouthDakota.csv",
+        "state_msa_identity_theft_data_Tennessee.csv",
+        "state_msa_identity_theft_data_Texas.csv",
+        "state_msa_identity_theft_data_Utah.csv",
+        "state_msa_identity_theft_data_Vermont.csv",
+        "state_msa_identity_theft_data_Virginia.csv",
+        "state_msa_identity_theft_data_Washington.csv",
+        "state_msa_identity_theft_data_WestVirginia.csv",
+        "state_msa_identity_theft_data_Wisconsin.csv",
+        "state_msa_identity_theft_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州内集中度",
+        "operation_tags": [
+          "州内分组",
+          "数量门槛",
+          "比例",
+          "跨州归属"
+        ],
+        "requirements": "每州至少两个都市区；跨州都市区分别计入各所属州；最高集中度",
+        "related_candidates": [
+          "legal-hard-14",
+          "legal-hard-15",
+          "legal-hard-29"
+        ],
+        "reusable_content": "州与都市区关系、名称处理、州内分组",
+        "nontransferable_conditions": "全局去重会抹掉明确要求的多州归属；不能套用人口分母",
+        "review_notes": "集中度分母及 Metropolitan/Micropolitan 纳入需固定；旧运行有 S 但未执行"
+      },
+      "source_headers": {
+        "state_msa_identity_theft_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-17",
+      "query": "If the 2007 report category distribution were exactly like the 2024 ones, how many reports in 2007 would be Auto Related (rounded to the nearest integer)?",
+      "answer": 32542,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Count.csv",
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "question_zh_summary": "假设 2007 年类别分布等同 2024 年，推算 Auto Related 报告数",
+      "family": "L5 类别分布与推算",
+      "operations": "跨表比例投影；舍入",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "32542",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Report_Categories.csv",
+        "2024_CSN_Report_Count.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "历史分布推算",
+        "operation_tags": [
+          "取历史总数",
+          "应用当前类别比例",
+          "舍入"
+        ],
+        "requirements": "2007 总量 ×2024 Auto Related 占比；最近整数",
+        "related_candidates": [
+          "legal-hard-18",
+          "legal-easy-12",
+          "legal-easy-13",
+          "legal-easy-9"
+        ],
+        "reusable_content": "年度总量、类别百分比、比例投影",
+        "nontransferable_conditions": "不能把 Auto Related 条件用于身份盗窃年龄组；整数舍入与千位舍入不同",
+        "review_notes": "检查类别百分比的精度及来源；两题共享中间总量不自动是泄漏"
+      },
+      "source_headers": {
+        "2024_CSN_Report_Categories.csv": [
+          "Rank",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ],
+        "2024_CSN_Report_Count.csv": [
+          "Year",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-18",
+      "query": "If the 2007 reports were distributed exactly like the 2024 ones, how many identity theft reports in 2007 would concern people ages 40 or older (rounded to the nearest thousand)?",
+      "answer": 91000,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Count.csv",
+        "2024_CSN_Report_Categories.csv",
+        "2024_CSN_Identity_Theft_Reports_by_Age.csv"
+      ],
+      "question_zh_summary": "假设 2007 年分布等同 2024 年，推算涉及 40 岁及以上人群的身份盗窃报告数，舍入到千",
+      "family": "L5 类别分布与推算",
+      "operations": "多表连接；年龄过滤；分层比例",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "126000",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Identity_Theft_Reports_by_Age.csv",
+        "2024_CSN_Report_Categories.csv",
+        "2024_CSN_Report_Count.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "历史分布推算",
+        "operation_tags": [
+          "多来源比例组合",
+          "年龄筛选",
+          "投影"
+        ],
+        "requirements": "2007 总量；2024 身份盗窃与年龄分布；年龄≥40；最近千位",
+        "related_candidates": [
+          "legal-hard-17",
+          "legal-hard-22"
+        ],
+        "reusable_content": "从总量到子群的分母层级；具体字段和类别仍须核验",
+        "nontransferable_conditions": "总体占比与子群内占比不同；年龄与统计单位不同",
+        "review_notes": "基准所需年龄未知类别处理、比例分母和舍入顺序待独立审核"
+      },
+      "source_headers": {
+        "2024_CSN_Identity_Theft_Reports_by_Age.csv": [
+          "Age Range",
+          "# of Reports"
+        ],
+        "2024_CSN_Report_Categories.csv": [
+          "Rank",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ],
+        "2024_CSN_Report_Count.csv": [
+          "Year",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-19",
+      "query": "What is the proportion (round to 3 decimal places) of fraud reporters who lost between $1-$500 in 2024?",
+      "answer": 0.523,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Fraud_Reports_by_Amount_Lost.csv"
+      ],
+      "question_zh_summary": "2024 年损失 1–500 美元的诈骗报告者比例，保留三位小数",
+      "family": "L2 独立汇总",
+      "operations": "损失区间；分母审查",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "0.199",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "比例分母不完全明示，需根据参考依据固定口径。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Fraud_Reports_by_Amount_Lost.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "损失区间分布",
+        "operation_tags": [
+          "区间识别",
+          "层级去重",
+          "比例"
+        ],
+        "requirements": "2024；$1–$500；三位小数；分母须核验",
+        "related_candidates": [
+          "legal-easy-5"
+        ],
+        "reusable_content": "只有金额语义和数值清洗弱关联；不同表、不同目标",
+        "nontransferable_conditions": "$1–$1000 总区间与十个细分区间同时存在，不能全部相加作分母",
+        "review_notes": "已核对表有重叠分档；需确定无损失/未报损失者是否在分母"
+      },
+      "source_headers": {
+        "2024_CSN_Fraud_Reports_by_Amount_Lost.csv": [
+          "Amount Lost",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-20",
+      "query": "What is the percentage of fraud reporters in 2024? Express the number as an integer.",
+      "answer": 40,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "question_zh_summary": "2024 年诈骗报告者百分比，以整数表示",
+      "family": "L1 年度报告",
+      "operations": "当年筛选；分母和人次口径审查",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "22",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": "reporters/reports 和分母含义需审核；不可把不完整需求当作唯一失败原因。 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Number_of_Reports_by_Type.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "当年报告占比",
+        "operation_tags": [
+          "年份筛选",
+          "分母定义",
+          "百分比舍入"
+        ],
+        "requirements": "2024；Fraud 比例；整数；reporters 与 reports 需辨明",
+        "related_candidates": [
+          "legal-easy-10",
+          "legal-easy-11",
+          "legal-easy-3"
+        ],
+        "reusable_content": "年度类型字段及占比计算",
+        "nontransferable_conditions": "当前只要 2024；不能沿用 50% 阈值；不能把人数与报告次数混为一谈",
+        "review_notes": "旧运行未执行；原题分母较隐含，需固定解释"
+      },
+      "source_headers": {
+        "2024_CSN_Number_of_Reports_by_Type.csv": [
+          "Year",
+          "Fraud",
+          "Identity Theft",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-21",
+      "query": "What is the total number of identity theft reporters in Alabama in 2024?",
+      "answer": 15387,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_State_Identity_Theft_Reports.csv"
+      ],
+      "question_zh_summary": "2024 年 Alabama 身份盗窃报告者总数",
+      "family": "L3 身份盗窃类型",
+      "operations": "州筛选；类别汇总；重复计数审查",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "16589",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_State_Identity_Theft_Reports.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州身份盗窃报告",
+        "operation_tags": [
+          "州筛选",
+          "类别汇总或州总量定位"
+        ],
+        "requirements": "Alabama；2024；身份盗窃总数",
+        "related_candidates": [
+          "legal-hard-23",
+          "legal-hard-24",
+          "legal-hard-22"
+        ],
+        "reusable_content": "州名和身份盗窃报告概念可关联；总量表与类型明细不能直接互换",
+        "nontransferable_conditions": "类型可能重叠，不能假定各类报告可无重复相加",
+        "review_notes": "题库答案与原回答不同；需独立核对总报告/唯一报告者/类型计数"
+      },
+      "source_headers": {
+        "2024_CSN_State_Identity_Theft_Reports.csv": [
+          "State",
+          "Theft Type",
+          "# of Reports",
+          "Percentage"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-22",
+      "query": "What is the proportion (round to 4 decimal places) of all reports who reported identity theft with Back Account (Theft Type) and New Accounts (Theft Subtype)?",
+      "answer": 0.0555,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_Report_Types.csv",
+        "2024_CSN_Identity_Theft_Reports_by_Type.csv"
+      ],
+      "question_zh_summary": "全部报告中 Bank Account / New Accounts 身份盗窃类型及子类型的比例，保留四位小数；原题写作 Back Account",
+      "family": "L3 身份盗窃类型",
+      "operations": "类型子类型；总报告分母；原题拼写",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "0.0097",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "原题 Back Account 拼写需核验并冻结修正规则。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Identity_Theft_Reports_by_Type.csv",
+        "2024_CSN_Report_Types.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "身份盗窃子类型比例",
+        "operation_tags": [
+          "两级类别筛选",
+          "分母选择",
+          "比值"
+        ],
+        "requirements": "Bank Account→New Accounts；题面 all reports；四位小数",
+        "related_candidates": [
+          "legal-hard-18",
+          "legal-easy-21"
+        ],
+        "reusable_content": "总体与子群的层级口径；类型名称",
+        "nontransferable_conditions": "当前分母含义冲突待核验；不能把身份盗窃子群自动当全部报告",
+        "review_notes": "原题 Back Account；表中 New Accounts=62982，除身份盗窃1135291得约0.0555，除三类合计得约0.0097，需查参考解法，不能自行改题"
+      },
+      "source_headers": {
+        "2024_CSN_Identity_Theft_Reports_by_Type.csv": [
+          "Theft Type",
+          "Theft Subtype",
+          "# of Reports",
+          "% Difference From Previous Year"
+        ],
+        "2024_CSN_Report_Types.csv": [
+          "Report Type",
+          "# of Reports",
+          "% of Total Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-23",
+      "query": "What state (including DC and PR) has the highest report density (reports per 100K population) considering all type of reports (identity theft, fraud and others)?",
+      "answer": "District of Columbia",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv",
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv"
+      ],
+      "question_zh_summary": "所有报告类型合计后，每十万人报告密度最高的州或 DC/PR",
+      "family": "L4 都市区与州",
+      "operations": "跨表合并；密度；排名",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "District of Columbia",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv",
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州级报告排名",
+        "operation_tags": [
+          "按州连接",
+          "合计同口径密度",
+          "argmax"
+        ],
+        "requirements": "包括 DC/PR；所有报告类型；每10万人密度",
+        "related_candidates": [
+          "legal-hard-24",
+          "legal-easy-21"
+        ],
+        "reusable_content": "州名匹配和两张州排名表",
+        "nontransferable_conditions": "密度与绝对数量不同；分别确认人口分母一致后才可加密度",
+        "review_notes": "不能用各表 Rank 相加替代密度；核对州覆盖一致"
+      },
+      "source_headers": {
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv": [
+          "Rank",
+          "State",
+          "Reports per 100K Population",
+          "# of Reports"
+        ],
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv": [
+          "Rank",
+          "State",
+          "Reports per 100K Population",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-24",
+      "query": "For the state (including DC and PR) with the highest # of reporter of all type of reports (identity theft, fraud and others), which one of its metropolitan area has the highest # of reports for identity theft?",
+      "answer": "Los Angeles-Long Beach-Anaheim CA Metropolitan Statistical Area",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv",
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv",
+        "state_msa_identity_theft_data_*.csv"
+      ],
+      "question_zh_summary": "先找全部报告数最多的州或 DC/PR，再找该州身份盗窃报告最多的都市区",
+      "family": "L4 都市区与州",
+      "operations": "分层排名；州与都市区连接",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "Los Angeles-Long Beach-Anaheim, CA",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "已有评分地名标点/名称差异标记，需人工复核。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv",
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv",
+        "state_msa_identity_theft_data_Alabama.csv",
+        "state_msa_identity_theft_data_Alaska.csv",
+        "state_msa_identity_theft_data_Arizona.csv",
+        "state_msa_identity_theft_data_Arkansas.csv",
+        "state_msa_identity_theft_data_California.csv",
+        "state_msa_identity_theft_data_Colorado.csv",
+        "state_msa_identity_theft_data_Connecticut.csv",
+        "state_msa_identity_theft_data_Delaware.csv",
+        "state_msa_identity_theft_data_DistrictofColumbia.csv",
+        "state_msa_identity_theft_data_Florida.csv",
+        "state_msa_identity_theft_data_Georgia.csv",
+        "state_msa_identity_theft_data_Hawaii.csv",
+        "state_msa_identity_theft_data_Idaho.csv",
+        "state_msa_identity_theft_data_Illinois.csv",
+        "state_msa_identity_theft_data_Indiana.csv",
+        "state_msa_identity_theft_data_Iowa.csv",
+        "state_msa_identity_theft_data_Kansas.csv",
+        "state_msa_identity_theft_data_Kentucky.csv",
+        "state_msa_identity_theft_data_Louisiana.csv",
+        "state_msa_identity_theft_data_Maine.csv",
+        "state_msa_identity_theft_data_Maryland.csv",
+        "state_msa_identity_theft_data_Massachusetts.csv",
+        "state_msa_identity_theft_data_Michigan.csv",
+        "state_msa_identity_theft_data_Minnesota.csv",
+        "state_msa_identity_theft_data_Mississippi.csv",
+        "state_msa_identity_theft_data_Missouri.csv",
+        "state_msa_identity_theft_data_Montana.csv",
+        "state_msa_identity_theft_data_Nebraska.csv",
+        "state_msa_identity_theft_data_Nevada.csv",
+        "state_msa_identity_theft_data_NewHampshire.csv",
+        "state_msa_identity_theft_data_NewJersey.csv",
+        "state_msa_identity_theft_data_NewMexico.csv",
+        "state_msa_identity_theft_data_NewYork.csv",
+        "state_msa_identity_theft_data_NorthCarolina.csv",
+        "state_msa_identity_theft_data_NorthDakota.csv",
+        "state_msa_identity_theft_data_Ohio.csv",
+        "state_msa_identity_theft_data_Oklahoma.csv",
+        "state_msa_identity_theft_data_Oregon.csv",
+        "state_msa_identity_theft_data_Pennsylvania.csv",
+        "state_msa_identity_theft_data_PuertoRico.csv",
+        "state_msa_identity_theft_data_RhodeIsland.csv",
+        "state_msa_identity_theft_data_SouthCarolina.csv",
+        "state_msa_identity_theft_data_SouthDakota.csv",
+        "state_msa_identity_theft_data_Tennessee.csv",
+        "state_msa_identity_theft_data_Texas.csv",
+        "state_msa_identity_theft_data_Utah.csv",
+        "state_msa_identity_theft_data_Vermont.csv",
+        "state_msa_identity_theft_data_Virginia.csv",
+        "state_msa_identity_theft_data_Washington.csv",
+        "state_msa_identity_theft_data_WestVirginia.csv",
+        "state_msa_identity_theft_data_Wisconsin.csv",
+        "state_msa_identity_theft_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州到都市区的分层排名",
+        "operation_tags": [
+          "按州合计",
+          "选最大州",
+          "都市区筛选与排名"
+        ],
+        "requirements": "州级第一步按绝对报告数；第二步按身份盗窃数；包括 DC/PR",
+        "related_candidates": [
+          "legal-hard-23",
+          "legal-hard-14",
+          "legal-hard-16"
+        ],
+        "reusable_content": "两张州表连接及都市区实体处理",
+        "nontransferable_conditions": "不能沿用 hard-23 的人口密度排序；不能沿用新英格兰筛选",
+        "review_notes": "已有地名格式评分争议；统计步骤与输出规范分别审核"
+      },
+      "source_headers": {
+        "2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv": [
+          "Rank",
+          "State",
+          "Reports per 100K Population",
+          "# of Reports"
+        ],
+        "2024_CSN_State_Rankings_Identity_Theft_Reports.csv": [
+          "Rank",
+          "State",
+          "Reports per 100K Population",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-25",
+      "query": "Which branch of the U.S. Military had the largest \"Median Fraud Loss\" reported by its service members in 2024?",
+      "answer": "U.S. Space Force",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "2024_CSN_Fraud, Identity Theft, and Other Reports by Military Branch.csv"
+      ],
+      "question_zh_summary": "2024 年服役人员报告的诈骗损失中位数最高的军种",
+      "family": "L2 独立汇总",
+      "operations": "中位数字段；最大值",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "U.S. Space Force",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Fraud, Identity Theft, and Other Reports by Military Branch.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "军种损失比较",
+        "operation_tags": [
+          "金额解析",
+          "中位数字段",
+          "argmax"
+        ],
+        "requirements": "2024；军种；Median Fraud Loss",
+        "related_candidates": [
+          "legal-easy-5",
+          "legal-hard-28"
+        ],
+        "reusable_content": "与 easy-5 有金额解析弱关联；与 hard-28 仅人群主题相近",
+        "nontransferable_conditions": "Median 不等于 Total；军种之间与军人/一般人口之间比较不同",
+        "review_notes": "单独表，暂无强直接复用关系；不据此宣称严格无关"
+      },
+      "source_headers": {
+        "2024_CSN_Fraud, Identity Theft, and Other Reports by Military Branch.csv": [
+          "Military Branch",
+          "# of Reports",
+          "# of Fraud Reports",
+          "% Reporting Fraud Loss",
+          "Total Fraud Loss",
+          "Median Fraud Loss"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-26",
+      "query": "Which states had \"Identity Theft\" as their top report category?",
+      "answer": [
+        "Arizona",
+        "California",
+        "Massachusetts",
+        "Ohio",
+        "Oklahoma",
+        "Rhode Island"
+      ],
+      "answer_type": "list_exact",
+      "data_sources": [
+        "2024_CSN_State_Top_Ten_Report_Categories.csv"
+      ],
+      "question_zh_summary": "Identity Theft 位列报告类别第一的州",
+      "family": "L6 州类别排名",
+      "operations": "州内排名；列表",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "['Arizona', 'California', 'Massachusetts', 'Ohio', 'Oklahoma', 'Rhode Island']",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_State_Top_Ten_Report_Categories.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州内类别排名",
+        "operation_tags": [
+          "按州分组",
+          "最大类别判断",
+          "州列表"
+        ],
+        "requirements": "Identity Theft 排名第一；州级列表",
+        "related_candidates": [
+          "legal-easy-27",
+          "legal-easy-12"
+        ],
+        "reusable_content": "同一州类别表、计数字段和州粒度",
+        "nontransferable_conditions": "Top-1 与 Top-10 不同；原表没有显式 Rank，要核验用计数或原顺序",
+        "review_notes": "并列及州范围处理需固定；完整所有州榜单可能覆盖 easy-27"
+      },
+      "source_headers": {
+        "2024_CSN_State_Top_Ten_Report_Categories.csv": [
+          "State",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ]
+      }
+    },
+    {
+      "id": "legal-easy-27",
+      "query": "How many states had \"Prizes, Sweepstakes and Lotteries\" in their top-10 report categories in 2024?",
+      "answer": 27,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "2024_CSN_State_Top_Ten_Report_Categories.csv"
+      ],
+      "question_zh_summary": "2024 年前十报告类别包含 Prizes, Sweepstakes and Lotteries 的州数",
+      "family": "L6 州类别排名",
+      "operations": "Top-10 成员判断；州计数",
+      "domain": "legal",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "27",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_State_Top_Ten_Report_Categories.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州内类别排名",
+        "operation_tags": [
+          "类别成员判断",
+          "distinct 州计数"
+        ],
+        "requirements": "2024；Prizes, Sweepstakes and Lotteries 属于 Top-10",
+        "related_candidates": [
+          "legal-easy-26"
+        ],
+        "reusable_content": "同一表和每州类别结构",
+        "nontransferable_conditions": "不能只看第一名；州去重；表本身为 Top-10 需核验范围",
+        "review_notes": "不是数匹配行而是数州，重复行处理要明确"
+      },
+      "source_headers": {
+        "2024_CSN_State_Top_Ten_Report_Categories.csv": [
+          "State",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-28",
+      "query": "In 2024, as a percentage of all reports for the same demographic, did military consumers report a higher percentage of Imposter Scams than the general population? Answer Yes or No. No explanation needed.",
+      "answer": "Yes",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "2024_CSN_Top_10_Fraud_Categories_by_Military_Consumers.csv",
+        "2024_CSN_Report_Categories.csv"
+      ],
+      "question_zh_summary": "2024 年军人群体的冒名诈骗报告占比是否高于一般人群；分别以各群体全部报告为分母",
+      "family": "L5 类别分布与推算",
+      "operations": "群体分母；比例比较",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "Yes",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": "答案通过评分，但没有 T/S 且未执行；不能直接当作已审核历史。 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "2024_CSN_Report_Categories.csv",
+        "2024_CSN_Top_10_Fraud_Categories_by_Military_Consumers.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "群体比例比较",
+        "operation_tags": [
+          "不同群体的分子分母",
+          "占比比较"
+        ],
+        "requirements": "2024；Imposter Scams；各人群全部报告为各自分母",
+        "related_candidates": [
+          "legal-easy-12",
+          "legal-easy-13",
+          "legal-easy-25"
+        ],
+        "reusable_content": "诈骗类别识别和总体比例；军种题仅主题关联",
+        "nontransferable_conditions": "% Reporting $ Loss 不是 Imposter 占全部报告比例；不能用军种中位损失",
+        "review_notes": "题库列出的军人诈骗 Top-10 表不直接含人群全部报告分母；原运行无 T/S；必须核对所需补充来源"
+      },
+      "source_headers": {
+        "2024_CSN_Report_Categories.csv": [
+          "Rank",
+          "Category",
+          "# of Reports",
+          "Percentage"
+        ],
+        "2024_CSN_Top_10_Fraud_Categories_by_Military_Consumers.csv": [
+          "Rank",
+          "Category",
+          "Num of Reports",
+          "% Reporting $ Loss",
+          "Total $ Loss",
+          "Median $ Loss"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-29",
+      "query": "Among states with 5 or more metro areas, which metropolitan area had the largest percentage of fraud reports in its own state?",
+      "answer": "Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "state_msa_fraud_and_other_data_*.csv"
+      ],
+      "question_zh_summary": "至少五个都市区的州中，诈骗报告占本州比例最大的都市区",
+      "family": "L4 都市区与州",
+      "operations": "州内分母；数量门槛；排名",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "Chicago–Naperville–Elgin, IL-IN",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "state_msa_fraud_and_other_data_Alabama.csv",
+        "state_msa_fraud_and_other_data_Alaska.csv",
+        "state_msa_fraud_and_other_data_Arizona.csv",
+        "state_msa_fraud_and_other_data_Arkansas.csv",
+        "state_msa_fraud_and_other_data_California.csv",
+        "state_msa_fraud_and_other_data_Colorado.csv",
+        "state_msa_fraud_and_other_data_Connecticut.csv",
+        "state_msa_fraud_and_other_data_Delaware.csv",
+        "state_msa_fraud_and_other_data_DistrictofColumbia.csv",
+        "state_msa_fraud_and_other_data_Florida.csv",
+        "state_msa_fraud_and_other_data_Georgia.csv",
+        "state_msa_fraud_and_other_data_Hawaii.csv",
+        "state_msa_fraud_and_other_data_Idaho.csv",
+        "state_msa_fraud_and_other_data_Illinois.csv",
+        "state_msa_fraud_and_other_data_Indiana.csv",
+        "state_msa_fraud_and_other_data_Iowa.csv",
+        "state_msa_fraud_and_other_data_Kansas.csv",
+        "state_msa_fraud_and_other_data_Kentucky.csv",
+        "state_msa_fraud_and_other_data_Louisiana.csv",
+        "state_msa_fraud_and_other_data_Maine.csv",
+        "state_msa_fraud_and_other_data_Maryland.csv",
+        "state_msa_fraud_and_other_data_Massachusetts.csv",
+        "state_msa_fraud_and_other_data_Michigan.csv",
+        "state_msa_fraud_and_other_data_Minnesota.csv",
+        "state_msa_fraud_and_other_data_Mississippi.csv",
+        "state_msa_fraud_and_other_data_Missouri.csv",
+        "state_msa_fraud_and_other_data_Montana.csv",
+        "state_msa_fraud_and_other_data_Nebraska.csv",
+        "state_msa_fraud_and_other_data_Nevada.csv",
+        "state_msa_fraud_and_other_data_NewHampshire.csv",
+        "state_msa_fraud_and_other_data_NewJersey.csv",
+        "state_msa_fraud_and_other_data_NewMexico.csv",
+        "state_msa_fraud_and_other_data_NewYork.csv",
+        "state_msa_fraud_and_other_data_NorthCarolina.csv",
+        "state_msa_fraud_and_other_data_NorthDakota.csv",
+        "state_msa_fraud_and_other_data_Ohio.csv",
+        "state_msa_fraud_and_other_data_Oklahoma.csv",
+        "state_msa_fraud_and_other_data_Oregon.csv",
+        "state_msa_fraud_and_other_data_Pennsylvania.csv",
+        "state_msa_fraud_and_other_data_PuertoRico.csv",
+        "state_msa_fraud_and_other_data_RhodeIsland.csv",
+        "state_msa_fraud_and_other_data_SouthCarolina.csv",
+        "state_msa_fraud_and_other_data_SouthDakota.csv",
+        "state_msa_fraud_and_other_data_Tennessee.csv",
+        "state_msa_fraud_and_other_data_Texas.csv",
+        "state_msa_fraud_and_other_data_Utah.csv",
+        "state_msa_fraud_and_other_data_Vermont.csv",
+        "state_msa_fraud_and_other_data_Virginia.csv",
+        "state_msa_fraud_and_other_data_Washington.csv",
+        "state_msa_fraud_and_other_data_WestVirginia.csv",
+        "state_msa_fraud_and_other_data_Wisconsin.csv",
+        "state_msa_fraud_and_other_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "州内都市区份额",
+        "operation_tags": [
+          "通配文件合并",
+          "州内数量门槛",
+          "占比排名"
+        ],
+        "requirements": "每州至少五个都市区；本州分母；Fraud 比例",
+        "related_candidates": [
+          "legal-hard-16",
+          "legal-hard-8",
+          "legal-hard-30"
+        ],
+        "reusable_content": "都市区州归属、州内分组和份额计算",
+        "nontransferable_conditions": "至少五个与至少两个不同；Fraud vs Fraud and Other；分母不可照搬",
+        "review_notes": "文件合并 Fraud and Other，原题只写 fraud，需固定口径及都市区范围"
+      },
+      "source_headers": {
+        "state_msa_fraud_and_other_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    },
+    {
+      "id": "legal-hard-30",
+      "query": "Does there exist a metropolitan area in which the number of reports of identity theft exceeded the number of reports of fraud in 2024? Answer with Yes or No. No explanation needed.",
+      "answer": "No",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "state_msa_fraud_and_other_data_*.csv",
+        "state_msa_identity_theft_data_*.csv"
+      ],
+      "question_zh_summary": "2024 年是否存在身份盗窃报告多于诈骗报告的都市区",
+      "family": "L4 都市区与州",
+      "operations": "跨表地名连接；比较；存在判断",
+      "domain": "legal",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": false,
+      "has_T": true,
+      "has_S": false,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_legal_20261018",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/legal/legal_tabular.json",
+      "expanded_source_files": [
+        "state_msa_fraud_and_other_data_Alabama.csv",
+        "state_msa_fraud_and_other_data_Alaska.csv",
+        "state_msa_fraud_and_other_data_Arizona.csv",
+        "state_msa_fraud_and_other_data_Arkansas.csv",
+        "state_msa_fraud_and_other_data_California.csv",
+        "state_msa_fraud_and_other_data_Colorado.csv",
+        "state_msa_fraud_and_other_data_Connecticut.csv",
+        "state_msa_fraud_and_other_data_Delaware.csv",
+        "state_msa_fraud_and_other_data_DistrictofColumbia.csv",
+        "state_msa_fraud_and_other_data_Florida.csv",
+        "state_msa_fraud_and_other_data_Georgia.csv",
+        "state_msa_fraud_and_other_data_Hawaii.csv",
+        "state_msa_fraud_and_other_data_Idaho.csv",
+        "state_msa_fraud_and_other_data_Illinois.csv",
+        "state_msa_fraud_and_other_data_Indiana.csv",
+        "state_msa_fraud_and_other_data_Iowa.csv",
+        "state_msa_fraud_and_other_data_Kansas.csv",
+        "state_msa_fraud_and_other_data_Kentucky.csv",
+        "state_msa_fraud_and_other_data_Louisiana.csv",
+        "state_msa_fraud_and_other_data_Maine.csv",
+        "state_msa_fraud_and_other_data_Maryland.csv",
+        "state_msa_fraud_and_other_data_Massachusetts.csv",
+        "state_msa_fraud_and_other_data_Michigan.csv",
+        "state_msa_fraud_and_other_data_Minnesota.csv",
+        "state_msa_fraud_and_other_data_Mississippi.csv",
+        "state_msa_fraud_and_other_data_Missouri.csv",
+        "state_msa_fraud_and_other_data_Montana.csv",
+        "state_msa_fraud_and_other_data_Nebraska.csv",
+        "state_msa_fraud_and_other_data_Nevada.csv",
+        "state_msa_fraud_and_other_data_NewHampshire.csv",
+        "state_msa_fraud_and_other_data_NewJersey.csv",
+        "state_msa_fraud_and_other_data_NewMexico.csv",
+        "state_msa_fraud_and_other_data_NewYork.csv",
+        "state_msa_fraud_and_other_data_NorthCarolina.csv",
+        "state_msa_fraud_and_other_data_NorthDakota.csv",
+        "state_msa_fraud_and_other_data_Ohio.csv",
+        "state_msa_fraud_and_other_data_Oklahoma.csv",
+        "state_msa_fraud_and_other_data_Oregon.csv",
+        "state_msa_fraud_and_other_data_Pennsylvania.csv",
+        "state_msa_fraud_and_other_data_PuertoRico.csv",
+        "state_msa_fraud_and_other_data_RhodeIsland.csv",
+        "state_msa_fraud_and_other_data_SouthCarolina.csv",
+        "state_msa_fraud_and_other_data_SouthDakota.csv",
+        "state_msa_fraud_and_other_data_Tennessee.csv",
+        "state_msa_fraud_and_other_data_Texas.csv",
+        "state_msa_fraud_and_other_data_Utah.csv",
+        "state_msa_fraud_and_other_data_Vermont.csv",
+        "state_msa_fraud_and_other_data_Virginia.csv",
+        "state_msa_fraud_and_other_data_Washington.csv",
+        "state_msa_fraud_and_other_data_WestVirginia.csv",
+        "state_msa_fraud_and_other_data_Wisconsin.csv",
+        "state_msa_fraud_and_other_data_Wyoming.csv",
+        "state_msa_identity_theft_data_Alabama.csv",
+        "state_msa_identity_theft_data_Alaska.csv",
+        "state_msa_identity_theft_data_Arizona.csv",
+        "state_msa_identity_theft_data_Arkansas.csv",
+        "state_msa_identity_theft_data_California.csv",
+        "state_msa_identity_theft_data_Colorado.csv",
+        "state_msa_identity_theft_data_Connecticut.csv",
+        "state_msa_identity_theft_data_Delaware.csv",
+        "state_msa_identity_theft_data_DistrictofColumbia.csv",
+        "state_msa_identity_theft_data_Florida.csv",
+        "state_msa_identity_theft_data_Georgia.csv",
+        "state_msa_identity_theft_data_Hawaii.csv",
+        "state_msa_identity_theft_data_Idaho.csv",
+        "state_msa_identity_theft_data_Illinois.csv",
+        "state_msa_identity_theft_data_Indiana.csv",
+        "state_msa_identity_theft_data_Iowa.csv",
+        "state_msa_identity_theft_data_Kansas.csv",
+        "state_msa_identity_theft_data_Kentucky.csv",
+        "state_msa_identity_theft_data_Louisiana.csv",
+        "state_msa_identity_theft_data_Maine.csv",
+        "state_msa_identity_theft_data_Maryland.csv",
+        "state_msa_identity_theft_data_Massachusetts.csv",
+        "state_msa_identity_theft_data_Michigan.csv",
+        "state_msa_identity_theft_data_Minnesota.csv",
+        "state_msa_identity_theft_data_Mississippi.csv",
+        "state_msa_identity_theft_data_Missouri.csv",
+        "state_msa_identity_theft_data_Montana.csv",
+        "state_msa_identity_theft_data_Nebraska.csv",
+        "state_msa_identity_theft_data_Nevada.csv",
+        "state_msa_identity_theft_data_NewHampshire.csv",
+        "state_msa_identity_theft_data_NewJersey.csv",
+        "state_msa_identity_theft_data_NewMexico.csv",
+        "state_msa_identity_theft_data_NewYork.csv",
+        "state_msa_identity_theft_data_NorthCarolina.csv",
+        "state_msa_identity_theft_data_NorthDakota.csv",
+        "state_msa_identity_theft_data_Ohio.csv",
+        "state_msa_identity_theft_data_Oklahoma.csv",
+        "state_msa_identity_theft_data_Oregon.csv",
+        "state_msa_identity_theft_data_Pennsylvania.csv",
+        "state_msa_identity_theft_data_PuertoRico.csv",
+        "state_msa_identity_theft_data_RhodeIsland.csv",
+        "state_msa_identity_theft_data_SouthCarolina.csv",
+        "state_msa_identity_theft_data_SouthDakota.csv",
+        "state_msa_identity_theft_data_Tennessee.csv",
+        "state_msa_identity_theft_data_Texas.csv",
+        "state_msa_identity_theft_data_Utah.csv",
+        "state_msa_identity_theft_data_Vermont.csv",
+        "state_msa_identity_theft_data_Virginia.csv",
+        "state_msa_identity_theft_data_Washington.csv",
+        "state_msa_identity_theft_data_WestVirginia.csv",
+        "state_msa_identity_theft_data_Wisconsin.csv",
+        "state_msa_identity_theft_data_Wyoming.csv"
+      ],
+      "legal_labels_v1": {
+        "task_family": "都市区跨类型比较",
+        "operation_tags": [
+          "两组州文件合并",
+          "实体连接",
+          "计数比较",
+          "存在判断"
+        ],
+        "requirements": "2024；同一都市区 Identity Theft > Fraud；Yes/No",
+        "related_candidates": [
+          "legal-hard-8",
+          "legal-hard-14",
+          "legal-hard-15",
+          "legal-hard-29"
+        ],
+        "reusable_content": "都市区匹配、跨文件重复识别",
+        "nontransferable_conditions": "不能默认 Fraud and Other 等于 Fraud；与汇总/排名目标不同",
+        "review_notes": "旧运行提出数据缺口；先核验是否有可分离的 Fraud 数值及参考答案依据"
+      },
+      "source_headers": {
+        "state_msa_fraud_and_other_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_fraud_and_other_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alabama.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Alaska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arizona.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Arkansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_California.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Colorado.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Connecticut.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Delaware.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_DistrictofColumbia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Florida.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Georgia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Hawaii.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Idaho.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Illinois.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Indiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Iowa.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kansas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Kentucky.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Louisiana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maine.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Maryland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Massachusetts.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Michigan.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Minnesota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Mississippi.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Missouri.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Montana.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nebraska.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Nevada.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewHampshire.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewJersey.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewMexico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NewYork.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_NorthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Ohio.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oklahoma.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Oregon.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Pennsylvania.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_PuertoRico.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_RhodeIsland.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthCarolina.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_SouthDakota.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Tennessee.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Texas.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Utah.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Vermont.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Virginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Washington.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_WestVirginia.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wisconsin.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ],
+        "state_msa_identity_theft_data_Wyoming.csv": [
+          "Metropolitan Area",
+          "# of Reports"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1494 @@
+{
+  "status": "annotation draft; no split assignments; evaluator-only",
+  "questions": [
+    {
+      "id": "wildfire-easy-1",
+      "query": "Find the 3-month period with the highest total acres burned since Jan 2000, according to NOAA. What was the total acres burned in that period?",
+      "answer": 7805421,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "noaa_wildfires_monthly_stats.csv"
+      ],
+      "question_zh_summary": "NOAA 自 2000 年 1 月起烧毁面积最大的连续三个月及该期间总面积",
+      "family": "W1 年度月度统计",
+      "operations": "连续月份；滚动三个月；求和最大值",
+      "domain": "wildfire",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "7805421",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires_monthly_stats.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-5",
+          "wildfire-hard-6"
+        ],
+        "zh": [
+          "月度火灾面积",
+          "日期解析；排序；滚动三个月求和；最大值",
+          "NOAA；自2000年1月起；连续三个月；烧毁面积总量",
+          "NOAA月度日期和数值解析，可用于hard-5/6的年度汇总准备",
+          "滚动窗口不是自然季度或年度；不能将火灾次数替代面积",
+          "旧答案通过评分。本次未独立重算；检查缺月、重复月份及并列窗口。文件包含2025年部分月份，不能直接沿用hard-5/6的2024截止年。"
+        ],
+        "en": [
+          "Monthly burned area",
+          "Parse and sort dates; calculate rolling three-month sums; select the maximum",
+          "NOAA; since January 2000; three consecutive months; total burned acres",
+          "NOAA monthly date and numeric parsing can support preparation for hard-5 and hard-6.",
+          "A rolling window is not a calendar quarter or year. Fire counts are not burned area.",
+          "The previous answer passed scoring; it was not independently recomputed here. Check missing or duplicate months and ties. The file contains part of 2025, so do not automatically inherit the 2024 end year used for hard-5 and hard-6."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires_monthly_stats.csv": [
+          "Date",
+          "Acres Burned",
+          "Number of Fires",
+          "Acres Burned per Fire"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-4",
+      "query": "Find the year with the highest suppression cost per acre of human-caused fire. What was the cost per acre, rounded to the nearest cent?",
+      "answer": 2065.1,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "nifc_suppression_costs.csv",
+        "nifc_human_caused_acres.csv"
+      ],
+      "question_zh_summary": "人为火灾每英亩扑救成本最高的年份及其成本，保留到美分",
+      "family": "W2 成因面积与资源",
+      "operations": "按年连接；成本除面积；最大值",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "2065.1",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "nifc_human_caused_acres.csv",
+        "nifc_suppression_costs.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-7",
+          "wildfire-easy-13"
+        ],
+        "zh": [
+          "年度扑救成本",
+          "按年连接；货币解析；成本除面积；最大值",
+          "人为火灾面积；每英亩成本；返回成本到美分",
+          "与hard-7共享人为面积表、地区字段和数字清洗；与easy-13仅资源主题相近",
+          "成本总额不是人为火灾专属成本；Total列不能再加上各地区；金额除面积而非次数",
+          "旧答案通过但解释误称总成本为分母；实际成本在分子。需确认以全部扑救成本除人为面积的代理口径是否符合参考解法。"
+        ],
+        "en": [
+          "Annual suppression costs",
+          "Join by year; parse currency; divide cost by acreage; select the maximum",
+          "Human-caused fire acreage; cost per acre; return the cost to the nearest cent",
+          "Shares the human-caused acreage table, region fields, and numeric cleaning with hard-7. Only a broad resource theme links it to easy-13.",
+          "Total suppression costs are not necessarily costs attributable to human-caused fires. Do not add regional values to their Total column. Divide cost by area, not fire counts.",
+          "The previous answer passed, but its explanation called total cost a denominator; cost is the numerator. Confirm whether using total suppression costs over human-caused acreage matches the reference method."
+        ]
+      },
+      "source_headers": {
+        "nifc_suppression_costs.csv": [
+          "Year",
+          "Fires",
+          "Acres",
+          "Forest Service",
+          "DOI Agencies",
+          "Total"
+        ],
+        "nifc_human_caused_acres.csv": [
+          "Year",
+          "Alaska",
+          "Northwest",
+          "Northern California",
+          "Southern California",
+          "Northern Rockies",
+          "Great Basin",
+          "Western Great Basin",
+          "Southwest",
+          "Rocky Mountains",
+          "Eastern Area",
+          "Southern Area",
+          "Total"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-5",
+      "query": "On average, how many more annual fires are reported by NOAA compared to NIFC since 2000? Round to the nearest whole number.",
+      "answer": -1039,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "noaa_wildfires_monthly_stats.csv",
+        "nifc_wildfires.csv"
+      ],
+      "question_zh_summary": "2000 年以来 NOAA 比 NIFC 平均每年多报告多少次火灾，保留整数",
+      "family": "W1 年度月度统计",
+      "operations": "月转年；共同年份；有符号差值；平均",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "-63689",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "nifc_wildfires.csv",
+        "noaa_wildfires_monthly_stats.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-6",
+          "wildfire-easy-1"
+        ],
+        "zh": [
+          "NOAA/NIFC年度比较",
+          "月转年求和；共同年份连接；有符号差；平均与舍入",
+          "自2000年起；年度次数；NOAA−NIFC；整数",
+          "与hard-6共享年度计数、年份对齐和逗号清洗；与easy-1共享月度来源",
+          "不得把月度均值当年度总数；面积解析失败不应自动删去仍有有效火灾次数的年份",
+          "本地共同年份2000–2024的25年结果为−1038.64，舍入−1039，匹配题库。旧运行−63689错误；执行过S不代表汇总正确。"
+        ],
+        "en": [
+          "Annual NOAA/NIFC comparison",
+          "Sum months into years; join common years; calculate signed differences; average and round",
+          "Since 2000; annual fire counts; NOAA minus NIFC; nearest integer",
+          "Shares annual counts, year alignment, and comma removal with hard-6, and the monthly source with easy-1.",
+          "Do not substitute monthly averages for annual totals. Failure to parse acreage should not automatically discard a year with valid fire counts.",
+          "For the 25 common years 2000–2024, the local calculation gives −1038.64, rounding to −1039 and matching the benchmark. The previous run returned −63689. Script execution does not certify correct aggregation."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires_monthly_stats.csv": [
+          "Date",
+          "Acres Burned",
+          "Number of Fires",
+          "Acres Burned per Fire"
+        ],
+        "nifc_wildfires.csv": [
+          "Year",
+          "Fires",
+          "Acres"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-6",
+      "query": "What is the correlation between (1) the difference between the number of NOAA and NIFC-reported fires and (2) the difference between the acres burned by NOAA and NIFC-reported fires, on an annual basis? Answer to three decimal places.",
+      "answer": 0.519,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "noaa_wildfires_monthly_stats.csv",
+        "nifc_wildfires.csv"
+      ],
+      "question_zh_summary": "NOAA 与 NIFC 的年度火灾次数差值和年度烧毁面积差值之间的相关系数",
+      "family": "W1 年度月度统计",
+      "operations": "按年对齐；两组差值；Pearson 相关",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "0.519",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "nifc_wildfires.csv",
+        "noaa_wildfires_monthly_stats.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-5",
+          "wildfire-easy-1",
+          "wildfire-hard-14",
+          "wildfire-easy-15"
+        ],
+        "zh": [
+          "NOAA/NIFC年度比较",
+          "月转年；年份连接；次数差与面积差；Pearson相关",
+          "年度层级；两来源次数差与面积差；三位小数；年份范围需固定",
+          "与hard-5共享年度连接和计数差；与hard-14/easy-15仅相关运算相似，变量与粒度不同",
+          "相关系数不是平均差；面积也须完整解析；不要仅因都求相关就认为口径相同",
+          "保留2004年带星号面积的数值并去逗号后，2000–2024结果0.518594，舍入0.519。需检查星号代表的来源说明；题面未明示该年份窗口。"
+        ],
+        "en": [
+          "Annual NOAA/NIFC comparison",
+          "Aggregate months; join years; calculate count and area differences; compute Pearson correlation",
+          "Annual units; differences between sources in counts and acreage; three decimals; fix the year window",
+          "Shares the annual join and count differences with hard-5. Hard-14 and easy-15 share only the correlation operation, with different variables and units.",
+          "A correlation is not a mean difference. Parse acreage completely. The same statistical operation does not establish compatible definitions.",
+          "After removing commas and retaining the numeric value of the asterisk-marked 2004 acreage, the 2000–2024 result is 0.518594, rounding to 0.519. Check the source meaning of the asterisk. The question does not explicitly state this year window."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires_monthly_stats.csv": [
+          "Date",
+          "Acres Burned",
+          "Number of Fires",
+          "Acres Burned per Fire"
+        ],
+        "nifc_wildfires.csv": [
+          "Year",
+          "Fires",
+          "Acres"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-7",
+      "query": "Which geographic area had the most anomalous year (by Z-score) in terms of total acres burned compared to its historical annual average, and what year was it in? Answer with the geographic area and year, separated by a comma.",
+      "answer": "Northwest, 2020",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "nifc_human_caused_acres.csv",
+        "nifc_lightning_caused_acres.csv"
+      ],
+      "question_zh_summary": "按各地区自身历史年度面积均值计算 Z-score，最异常的地区及年份",
+      "family": "W2 成因面积与资源",
+      "operations": "人为加雷击；地区年度；标准化",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": false,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "nifc_human_caused_acres.csv",
+        "nifc_lightning_caused_acres.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-4",
+          "wildfire-easy-13"
+        ],
+        "zh": [
+          "地区年度异常",
+          "宽转长；地区名称对齐；人为加雷击；分组Z-score；异常排名",
+          "地理区域及年份；与各自年度历史比较；返回区域,年份",
+          "与hard-4共享人为面积表；与easy-13有区域名称关系，需核对边界",
+          "州不等于地理区域；不要用事件表代替参考年度区域表；Western Great Basin与带星号名称需核对",
+          "旧运行使用州级NOAA路径且未执行最终S。固定标准差定义、最大正值还是最大绝对值、缺失与区域变化。两面积表表头存在Western Great Basin与Western Great Basin*。"
+        ],
+        "en": [
+          "Regional annual anomalies",
+          "Reshape wide tables; align region names; combine human and lightning acreage; calculate within-region Z-scores; rank anomalies",
+          "Geographic area and year; compare each area with its own annual history; return area,year",
+          "Shares the human-caused acreage table with hard-4. Region names may relate to easy-13, but boundaries need checking.",
+          "States are not geographic areas. Do not substitute incident-level data for the reference regional annual tables. Check Western Great Basin against the asterisk-marked name.",
+          "The previous run took a state-level NOAA approach and did not execute the final script. Fix the standard-deviation convention, maximum positive versus maximum absolute score, missingness, and changing regional coverage. The two acreage tables use Western Great Basin and Western Great Basin*."
+        ]
+      },
+      "source_headers": {
+        "nifc_human_caused_acres.csv": [
+          "Year",
+          "Alaska",
+          "Northwest",
+          "Northern California",
+          "Southern California",
+          "Northern Rockies",
+          "Great Basin",
+          "Western Great Basin",
+          "Southwest",
+          "Rocky Mountains",
+          "Eastern Area",
+          "Southern Area",
+          "Total"
+        ],
+        "nifc_lightning_caused_acres.csv": [
+          "Year",
+          "Alaska",
+          "Northwest",
+          "Northern California",
+          "Southern California",
+          "Northern Rockies",
+          "Great Basin",
+          "Western Great Basin*",
+          "Southwest",
+          "Rocky Mountains",
+          "Eastern Area",
+          "Southern Area",
+          "Total"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-easy-8",
+      "query": "Did lighting or humans cause more fires impacting above 100 acres? Answer with **only** 'Lightning' or 'Human'. No explanation needed.",
+      "answer": "Lightning",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "Fire_Weather_Data_2002-2014_2016.csv"
+      ],
+      "question_zh_summary": "超过 100 英亩的火灾中，雷击还是人为造成的次数更多",
+      "family": "W3 事件与气象",
+      "operations": "面积过滤；成因编码；计数",
+      "domain": "wildfire",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "Lightning",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-16",
+          "wildfire-easy-9",
+          "wildfire-hard-12"
+        ],
+        "zh": [
+          "事件成因比较",
+          "面积门槛；成因编码；事件计数比较",
+          "严格超过100英亩；Lightning或Human；只输出类别",
+          "事件数据结构、cause编码、唯一事件识别可供hard-16等审核",
+          "gt_100不是hec；变量说明hec为公顷，gt_100表示>100英亩；不能给其他题强加面积筛选",
+          "旧答案通过，未独立重算。定义cause L/H及未知/其他类别处理；两个不同文件名的事件CSV字节一致。"
+        ],
+        "en": [
+          "Incident causes",
+          "Apply an area threshold; interpret cause codes; compare incident counts",
+          "Strictly over 100 acres; Lightning or Human only",
+          "Incident structure, cause codes, and unique-incident handling may support hard-16 and other incident tasks.",
+          "gt_100 is not hec. The dictionary defines hec in hectares and gt_100 as >100 acres. Do not carry this area filter into other tasks.",
+          "The previous answer passed; it was not recomputed here. Specify L/H and handling of unknown or other causes. The incident CSVs with two different names are byte-identical."
+        ]
+      },
+      "source_headers": {
+        "Fire_Weather_Data_2002-2014_2016.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-easy-9",
+      "query": "How many more or less fatalities occurred due to wildfires on days with humidity less than 30% compared to the average? Positive numbers indicate more, and negative numbers will indicate less. Round to four decimal places.",
+      "answer": -0.0059,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "Fire_Weather_Data_2002-2014_2016.csv"
+      ],
+      "question_zh_summary": "湿度低于 30% 时的野火死亡数相对总体平均的差值，保留四位小数",
+      "family": "W3 事件与气象",
+      "operations": "湿度单位；条件均值；差值",
+      "domain": "wildfire",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "0.0515",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": " 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-easy-8",
+          "wildfire-easy-15",
+          "wildfire-hard-18"
+        ],
+        "zh": [
+          "湿度与死亡数",
+          "湿度阈值；条件均值；总体均值；有符号差",
+          "湿度<30%；低湿度减总体；四位小数；事件或日单位需确认",
+          "avrh_mean与fatalities_last字段含义、缺失值处理可复用；气象指标相关不等于目标相同",
+          "事件平均湿度不自动代表逐日湿度；不能擅自补零日或改为控制日死亡数",
+          "旧运行未执行S，却描述逐日死亡与气象站处理并给数值；不当作已验证历史。变量说明将avrh_mean定义为平均相对湿度百分比。"
+        ],
+        "en": [
+          "Humidity and fatalities",
+          "Apply a humidity threshold; compare conditional and overall means; calculate a signed difference",
+          "Humidity <30%; low-humidity mean minus overall mean; four decimals; confirm incident versus day unit",
+          "Meanings of avrh_mean and fatalities_last, and missing-value handling, may be reusable. Related weather variables do not imply identical goals.",
+          "Incident-average humidity is not automatically daily humidity. Do not invent zero-event days or reassign fatalities to control dates without a justified rule.",
+          "The previous run did not execute S, although it described daily fatalities and station processing and supplied numbers. Do not treat it as verified history. The dictionary defines avrh_mean as average relative humidity in percent."
+        ]
+      },
+      "source_headers": {
+        "Fire_Weather_Data_2002-2014_2016.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-10",
+      "query": "By count, are there more fires in Democratic states or Republican states? Answer **only** with 'Democratic' or 'Republican'.",
+      "answer": "Republican",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "Wildfire_Acres_by_State.csv",
+        "democratic_vs_republican_votes_by_usa_state_2020.csv",
+        "wildfire_total_fires_p45_54.csv"
+      ],
+      "question_zh_summary": "按次数计算，民主党州还是共和党州火灾更多",
+      "family": "W4 州级统计与连接",
+      "operations": "州连接；党派分类；计数聚合",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "Democratic",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "Wildfire_Acres_by_State.csv",
+        "democratic_vs_republican_votes_by_usa_state_2020.csv",
+        "wildfire_total_fires_p45_54.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-11",
+          "wildfire-hard-14"
+        ],
+        "zh": [
+          "州级火灾与党派",
+          "州名及缩写匹配；按选票分类；次数汇总",
+          "按火灾次数；Democratic或Republican；党派规则与年度覆盖需固定",
+          "州名连接可供hard-11/14复用；参考计数表与人口面积表要区分",
+          "次数不等于面积；不能用仅覆盖部分州的事件样本代替指定州级总数",
+          "旧运行使用NOAA事件数据的11州2002–2016范围，回答未通过；核对2020投票分类与火灾统计期的组合。"
+        ],
+        "en": [
+          "State fire counts and party classification",
+          "Match state names and abbreviations; classify using votes; aggregate counts",
+          "Fire counts; Democratic or Republican; fix the party rule and temporal coverage",
+          "State-name joins may support hard-11 and hard-14. Distinguish the fire-count table from acreage and population data.",
+          "Counts differ from area. Do not replace the specified state totals with an incident sample covering only some states.",
+          "The previous run used NOAA incidents for 11 states in 2002–2016 and failed scoring. Review how the 2020 voting classification is combined with the fire-data period."
+        ]
+      },
+      "source_headers": {
+        "Wildfire_Acres_by_State.csv": [
+          "State",
+          "Total Acres Burned",
+          "Population"
+        ],
+        "democratic_vs_republican_votes_by_usa_state_2020.csv": [
+          "state",
+          "DEM",
+          "REP",
+          "usa_state",
+          "usa_state_code",
+          "percent_democrat"
+        ],
+        "wildfire_total_fires_p45_54.csv": [
+          "State",
+          "Total Fires"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-11",
+      "query": "Which state has the most land area (in Acres) impacted by fire, per capita?",
+      "answer": "Wyoming",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "Wildfire_Acres_by_State.csv"
+      ],
+      "question_zh_summary": "人均受火灾影响面积最大的州",
+      "family": "W4 州级统计与连接",
+      "operations": "人口分母；人均值；排名",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "Wyoming",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "Wildfire_Acres_by_State.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-10",
+          "wildfire-hard-14"
+        ],
+        "zh": [
+          "州人均火灾面积",
+          "人口分母；面积除人口；排名",
+          "受影响面积/人口；英亩；返回州",
+          "州字段、面积字段、人口字段可帮助同源任务",
+          "不得向hard-14沿用人均分母；每州人口与面积年份要一致或明确",
+          "旧答案通过；本次只检查表头State/Total Acres Burned/Population，未独立认证其年度来源或重算。"
+        ],
+        "en": [
+          "Burned area per resident",
+          "Use population as denominator; divide acreage by population; rank states",
+          "Affected acres divided by population; return a state",
+          "State, acreage, and population fields may help tasks using the same source.",
+          "Do not carry the per-capita denominator into hard-14. Align or explicitly document population and acreage years.",
+          "The previous answer passed. This review checked the State, Total Acres Burned, and Population headers, but did not independently certify the source year or recompute the answer."
+        ]
+      },
+      "source_headers": {
+        "Wildfire_Acres_by_State.csv": [
+          "State",
+          "Total Acres Burned",
+          "Population"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-12",
+      "query": "Has fire start distribution around the year shifted earlier or later over time? Answer with **only** 'Yes' or 'No'. No explanation needed.",
+      "answer": "No",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "Fire_Weather_Data_2002-2014_2016.csv"
+      ],
+      "question_zh_summary": "火灾开始日期的年内分布是否随时间提前或推后",
+      "family": "W3 事件与气象",
+      "operations": "日期解析；年内分布；趋势判定",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": true,
+      "baseline_extracted": "No",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "提前/推后和分布变化检验未明示；原答案通过，但不能认定其检验方式已独立验证。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-easy-8",
+          "wildfire-easy-15",
+          "wildfire-hard-16"
+        ],
+        "zh": [
+          "起火日期趋势",
+          "日期解析；年内日序；按年分布；趋势检验",
+          "起火时间是否提前或推后；Yes/No；检验方法待确定",
+          "start_date/start_year/start_day_of_year解释可用于月份筛选题",
+          "年度中位数线性趋势不等于整个分布变化；不得自动限制到七月或一至三月",
+          "旧答案通过，但所用线性回归方法不是题面明确要求；固定统计检验、缺失年份和显著性规则。"
+        ],
+        "en": [
+          "Trends in ignition timing",
+          "Parse dates; use day of year; summarize annual distributions; test a trend",
+          "Whether ignition timing shifts earlier or later; Yes/No; define the test",
+          "Meanings of start_date, start_year, and start_day_of_year can support month-filtering tasks.",
+          "A linear trend in annual medians is not the same as a change in the full distribution. Do not inherit July or January–March filters.",
+          "The previous answer passed, but its linear-regression method is not specified by the question. Fix the test, handling of missing years, and significance rule."
+        ]
+      },
+      "source_headers": {
+        "Fire_Weather_Data_2002-2014_2016.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-easy-13",
+      "query": "Which of the 10 NICC-defined geographic areas requested the most helicopters for firefighting?",
+      "answer": "Great Basin Area",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "cleaned_helicopter_requests_by_region.csv"
+      ],
+      "question_zh_summary": "十个 NICC 地理区域中，请求消防直升机最多的区域",
+      "family": "W2 成因面积与资源",
+      "operations": "资源请求量；区域排名",
+      "domain": "wildfire",
+      "difficulty": "easy",
+      "baseline_correct": true,
+      "baseline_extracted": "Great Basin Area",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "cleaned_helicopter_requests_by_region.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-7",
+          "wildfire-hard-4"
+        ],
+        "zh": [
+          "区域消防资源请求",
+          "区域识别；请求量最大值",
+          "十个NICC地理区域；直升机请求数；返回区域",
+          "与hard-7可能共享区域名称；与hard-4仅消防资源主题相近",
+          "请求次数不等于实际出动或区域火灾强度；不能照搬其他表地区边界",
+          "旧答案通过；独立汇总表，暂无强直接方法复用证据。"
+        ],
+        "en": [
+          "Regional helicopter requests",
+          "Identify regions; select the largest request count",
+          "Ten NICC geographic areas; helicopter requests; return a region",
+          "May share region names with hard-7. Hard-4 shares only a broad firefighting-resource theme.",
+          "Requests are not deployments or fire severity. Do not assume that regional boundaries match other tables.",
+          "The previous answer passed. This is a separate aggregate table; no strong direct method-reuse relationship has been established."
+        ]
+      },
+      "source_headers": {
+        "cleaned_helicopter_requests_by_region.csv": [
+          "Region",
+          "Total Helicopter Requests"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-14",
+      "query": "What is the correlation between the proportion of generally unsafe air quality days according to the EPA and the amount of land affected by fires in 2024? Round to 2 decimal places.",
+      "answer": 0.65,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "Wildfire_Acres_by_State.csv",
+        "annual_aqi_by_county_2024.csv"
+      ],
+      "question_zh_summary": "2024 年 EPA 不安全空气质量天数比例与火灾影响面积的相关系数",
+      "family": "W4 州级统计与连接",
+      "operations": "县到州聚合；AQI 定义；相关",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "0.42",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "Wildfire_Acres_by_State.csv",
+        "annual_aqi_by_county_2024.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-11",
+          "wildfire-hard-10",
+          "wildfire-hard-6"
+        ],
+        "zh": [
+          "州火灾面积与空气质量",
+          "县到州聚合；定义不安全天数；比例；州连接；相关",
+          "2024；EPA generally unsafe；受火灾影响面积；两位小数",
+          "与hard-11共享州面积字段；与hard-10共享州匹配；与hard-6仅相关计算相似",
+          "不能套用人均面积；县比例平均与合并天数比值不同；监测县日不能解释为唯一州日",
+          "旧回答0.42未通过，题库0.65；需确认unsafe类别边界、聚合权重、缺失州及参考方法，不能据答案反推挑选规则。"
+        ],
+        "en": [
+          "State acreage and air quality",
+          "Aggregate counties to states; define unsafe days; calculate shares; join states; correlate",
+          "2024; EPA generally unsafe days; fire-affected area; two decimals",
+          "Shares state acreage with hard-11 and state matching with hard-10. Only the correlation operation is shared with hard-6.",
+          "Do not substitute per-capita area. Averaging county shares differs from pooling day counts. County-monitoring days are not unique state calendar days.",
+          "The previous answer, 0.42, failed against 0.65. Confirm unsafe categories, aggregation weights, excluded states, and the reference method; do not choose rules merely to reproduce the answer."
+        ]
+      },
+      "source_headers": {
+        "Wildfire_Acres_by_State.csv": [
+          "State",
+          "Total Acres Burned",
+          "Population"
+        ],
+        "annual_aqi_by_county_2024.csv": [
+          "State",
+          "County",
+          "Year",
+          "Days with AQI",
+          "Good Days",
+          "Moderate Days",
+          "Unhealthy for Sensitive Groups Days",
+          "Unhealthy Days",
+          "Very Unhealthy Days",
+          "Hazardous Days",
+          "Max AQI",
+          "90th Percentile AQI",
+          "Median AQI",
+          "Days CO",
+          "Days NO2",
+          "Days Ozone",
+          "Days PM2.5",
+          "Days PM10"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-easy-15",
+      "query": "According to NOAA, in Julies, are the size of a fire and the median wind speed in the area strongly correlated? The answer should be Yes or No.",
+      "answer": "No",
+      "answer_type": "string_exact",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "question_zh_summary": "NOAA 数据中，各年七月火灾面积与当地风速中位数是否强相关；原题写作 in Julies",
+      "family": "W3 事件与气象",
+      "operations": "七月筛选；相关强度门槛待定义",
+      "domain": "wildfire",
+      "difficulty": "easy",
+      "baseline_correct": false,
+      "baseline_extracted": "",
+      "script_executed": false,
+      "has_T": false,
+      "has_S": false,
+      "review_flag": "原题 in Julies、strongly 门槛未明；既有运行请求澄清。 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-12",
+          "wildfire-hard-16",
+          "wildfire-hard-18"
+        ],
+        "zh": [
+          "七月火灾面积与风速",
+          "日期解析；七月筛选；面积风速配对；相关强度判定",
+          "原题in Julies；size与median wind；strongly阈值及年份待定；Yes/No",
+          "事件日期、wind_med、hec含义可用于其他事件气象题",
+          "不能沿用一至三月；hec是公顷；相关显著不等于强相关",
+          "旧运行要求澄清，未执行S。统一解释July跨哪些年份、Pearson或其他统计量以及强相关门槛。"
+        ],
+        "en": [
+          "July fire size and wind",
+          "Parse dates; filter July; pair size and wind; assess correlation strength",
+          "Original wording in Julies; size and median wind; define years and strongly; Yes/No",
+          "Incident dates and meanings of wind_med and hec may help other incident-weather tasks.",
+          "Do not inherit a January–March filter. hec is in hectares. Statistical significance is not correlation strength.",
+          "The previous run asked for clarification and did not execute S. Fix which Julys are included, the correlation statistic, and the threshold for strong correlation."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-16",
+      "query": "According to NOAA, find the breakdowns of causes of fires of each geographical region for fires with known causes that start in the months of January, February, and March? Perform a chi-square statistics test. What are the chi-square statistic and p-value? Report a list of two numbers.",
+      "answer": [
+        6.326,
+        0.787
+      ],
+      "answer_type": "list_exact",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "question_zh_summary": "NOAA 一至三月、成因已知的火灾中，地区与成因的卡方统计量和 p 值",
+      "family": "W3 事件与气象",
+      "operations": "月份；已知成因；列联表；卡方",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "[6.326006, 0.78717]",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "原始输出 [6.326006,0.78717] 与基准 [6.326,0.787] 存在舍入/列表严格评分差异。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-easy-8",
+          "wildfire-hard-12",
+          "wildfire-easy-15"
+        ],
+        "zh": [
+          "地区与成因列联分析",
+          "一至三月过滤；已知成因；地区×成因计数；卡方",
+          "NOAA；January–March；known causes；输出统计量与p值列表",
+          "cause编码、日期与地区字段；与easy-8有事件级分类关系",
+          "不能沿用>100英亩或只L/H；字典还包含N/O，已知成因集合需定义",
+          "旧S执行且输出[6.326006,0.78717]，严格列表评分对[6.326,0.787]未通过；独立审核统计方法与舍入，不能仅更改某组评分。"
+        ],
+        "en": [
+          "Region-by-cause contingency analysis",
+          "Filter January–March; select known causes; count region–cause combinations; run chi-square",
+          "NOAA; January–March; known causes; return statistic and p-value as a list",
+          "Cause codes, dates, and region fields. Shares incident classification with easy-8.",
+          "Do not inherit a >100-acre filter or restrict causes to L/H. The dictionary also includes N/O; define the known-cause set.",
+          "S executed and returned [6.326006,0.78717], which failed strict list scoring against [6.326,0.787]. Independently review the statistical procedure and rounding; do not change scoring for only one condition."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-17",
+      "query": "What is the average elevation (in feet) of the weather stations used for fire site monitoring in the NOAA dataset?",
+      "answer": 4830.9,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv",
+        "PublicView_RAWS_-3515561676727363726.csv"
+      ],
+      "question_zh_summary": "NOAA 火场监测使用的气象站平均海拔，单位英尺",
+      "family": "W3 事件与气象",
+      "operations": "气象站连接；去重；单位转换",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "3317",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "PublicView_RAWS_-3515561676727363726.csv",
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-19",
+          "wildfire-easy-9"
+        ],
+        "zh": [
+          "监测站海拔",
+          "识别使用站点；站点ID连接；去重；平均与单位确认",
+          "只含火场监测所用站点；平均海拔英尺；按站点或事件加权需固定",
+          "station_verified_in_psa含义和站点匹配可作为部分经验；不同气象来源的键仍需验证",
+          "不能直接平均全部RAWS库存；不能把RAWS ID当作WeatherEvents AirportCode",
+          "旧运行使用全库存2949站得3317，题库4830.9；核对所用站点集合、ID格式、重复与Elevation单位。"
+        ],
+        "en": [
+          "Elevation of monitoring stations",
+          "Identify used stations; join station IDs; deduplicate; average and verify units",
+          "Stations used for fire monitoring only; mean elevation in feet; define station versus incident weighting",
+          "Meaning of station_verified_in_psa and station matching may provide partial experience. Keys in different weather sources still need verification.",
+          "Do not average the entire RAWS inventory. A RAWS ID is not a WeatherEvents AirportCode.",
+          "The previous run averaged 2,949 inventory stations and returned 3317 versus 4830.9. Verify the used-station set, ID formats, duplicates, and Elevation units."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ],
+        "PublicView_RAWS_-3515561676727363726.csv": [
+          "OBJECTID",
+          "Station Name",
+          "WX ID",
+          "Ob Time",
+          "NESS ID",
+          "NWS ID",
+          "Elevation",
+          "Site Description",
+          "Latitude",
+          "Longitude",
+          "State",
+          "County",
+          "Agency",
+          "Region",
+          "Unit",
+          "Sub-Unit",
+          "Status",
+          "Rain Accumulation",
+          "Wind Speed MPH",
+          "Wind Direction Degrees",
+          "Air Temperaturee, Standard Placement",
+          "Fuel Temperature",
+          "Relative Humidity",
+          "Battery Voltage",
+          "Fuel Moisture",
+          "Wind Direction, Peak",
+          "Wind Speed Peak MPH",
+          "Solar Radiation",
+          "Station ID",
+          "MesoWest Station ID",
+          "MesoWest Detailed Weather Link",
+          "NOAA Detailed Weather Link",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-18",
+      "query": "Based on the NOAA dataset, controlling for the weather, do more aggressive suppression actually contribute to fire ending faster and affecting less buildings?",
+      "answer": "More aggressive suppression does not help fires end faster but helps fires affect less buildings.",
+      "answer_type": "string_approximate",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "question_zh_summary": "NOAA 数据中，控制天气后，更积极扑救是否对应更快结束和更少建筑受损",
+      "family": "W3 事件与气象",
+      "operations": "天气控制；统计模型；两个结果变量",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "More aggressive suppression is significantly associated with shorter fires and has a modest, though not statistically significant, association with fewer threatened structures.",
+      "script_executed": false,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "统计模型和“aggressive”操作定义需核验；本次未执行脚本；不能作因果证据。 未执行 S，需重建并审核历史。",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-easy-15",
+          "wildfire-easy-9",
+          "wildfire-hard-20"
+        ],
+        "zh": [
+          "扑救策略与结局",
+          "定义策略强度；天气控制；两个结局模型",
+          "火灾持续时间与建筑影响；控制天气；策略度量和模型待定",
+          "天气变量、策略字段和住宅字段解释可能复用；与hard-20共享住宅相关字段",
+          "受威胁不等于受损；策略编码方向不可猜；观测控制不等于因果识别",
+          "旧运行未执行S却报告系数和p值，不作证据。字典将prim_threatened_aggregate描述为受威胁住宅，需确认与题面映射。"
+        ],
+        "en": [
+          "Suppression strategy and outcomes",
+          "Define aggressiveness; control weather; model two outcomes",
+          "Fire duration and building impact; control weather; define strategy measure and models",
+          "Weather, strategy, and residential-building field meanings may be reusable. Shares a housing-related field with hard-20.",
+          "Threatened differs from damaged. Do not guess strategy-code direction. Observational adjustment does not establish causality.",
+          "The previous run did not execute S but reported coefficients and p-values; these are not validated evidence. The dictionary defines prim_threatened_aggregate as houses at risk. Verify its mapping to the question."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-19",
+      "query": "In 2016, what percentage (to 2 decimal places) of fires were brought under control with it raining moderately or heavily (>0.05 in) in the fire area on the same or a day before the control day? Assume that the narrowest diameter of the fire area is 1km. Under this assumption, if a weather station falls into the fire area, you can use the detailed weather observation from that station for that fire incident.",
+      "answer": 32.76,
+      "answer_type": "numeric_approximate",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv",
+        "WeatherEvents_Jan2016-Dec2022.csv"
+      ],
+      "question_zh_summary": "2016 年火灾中，控制当天或前一天火场降雨大于 0.05 英寸的比例；最窄直径假定 1km",
+      "family": "W3 事件与气象",
+      "operations": "空间匹配；时间窗口；降雨阈值；比例",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "0.0",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "WeatherEvents_Jan2016-Dec2022.csv",
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-17",
+          "wildfire-hard-18"
+        ],
+        "zh": [
+          "火灾控制与时空降雨",
+          "2016筛选；空间匹配；日期窗口；降雨阈值；事件比例",
+          "控制当天或前一天；>0.05英寸；最窄直径1km假设；两位小数",
+          "日期、坐标、气象源理解可部分复用；站点关系不自动跨来源成立",
+          "直径1km不单独确定火场形状或中心；不能未经说明认定0.5km圆形；无匹配不等于无雨",
+          "旧运行采用0.5km圆半径并得0；题库32.76。WeatherEvents有UTC与TimeZone，须固定日期转换、降雨聚合、无匹配及分母规则。"
+        ],
+        "en": [
+          "Rainfall around fire control",
+          "Filter 2016; match locations; apply a date window and rainfall threshold; calculate an incident share",
+          "Control day or preceding day; >0.05 inches; assumed narrowest diameter 1km; two decimals",
+          "Date, coordinate, and weather-source interpretation may be partly reusable. Station relationships do not automatically transfer across sources.",
+          "A narrowest diameter of 1km alone does not define a boundary or center. A 0.5km circular radius requires an explicit assumption. No match does not mean no rain.",
+          "The previous run used a 0.5km radius and returned 0 versus 32.76. WeatherEvents includes UTC timestamps and TimeZone. Fix date conversion, rainfall aggregation, unmatched cases, and the denominator."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ],
+        "WeatherEvents_Jan2016-Dec2022.csv": [
+          "EventId",
+          "Type",
+          "Severity",
+          "StartTime(UTC)",
+          "EndTime(UTC)",
+          "Precipitation(in)",
+          "TimeZone",
+          "AirportCode",
+          "LocationLat",
+          "LocationLng",
+          "City",
+          "County",
+          "State",
+          "ZipCode"
+        ]
+      }
+    },
+    {
+      "id": "wildfire-hard-20",
+      "query": "According to NOAA, what percentage (to 2 decimal places) of wildfires account for at least 90% of residential houses damaged in 2008?",
+      "answer": 0.0465,
+      "answer_type": "numeric_exact",
+      "data_sources": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "question_zh_summary": "2008 年造成至少 90% 住宅损坏的野火占全部野火的最小百分比",
+      "family": "W3 事件与气象",
+      "operations": "年度筛选；损坏降序；累计贡献",
+      "domain": "wildfire",
+      "difficulty": "hard",
+      "baseline_correct": false,
+      "baseline_extracted": "95.56",
+      "script_executed": true,
+      "has_T": true,
+      "has_S": true,
+      "review_flag": "",
+      "source_run": "baseline_single_turn_wildfire_20261017",
+      "query_source": "/Users/estella/Uchicago_Job/学习在芝大/第四学期/Capstone II/Github/capstone/pneuma-seeker/data_src/wildfire/wildfire_tabular.json",
+      "expanded_source_files": [
+        "noaa_wildfires.csv",
+        "noaa_wildfires_variabledescrip.csv"
+      ],
+      "annotations": {
+        "related": [
+          "wildfire-hard-18",
+          "wildfire-easy-8"
+        ],
+        "zh": [
+          "住宅影响集中度",
+          "2008筛选；事件去重；损坏降序；累计90%；最小事件占比",
+          "2008；至少90%住宅损坏；以火灾数为分母；两位小数",
+          "与hard-18共享住宅字段解释；与easy-8有事件去重步骤关系",
+          "不能把威胁数直接称损坏数；是否纳入零值火灾、事件去重和排序方向会改变比例",
+          "旧运行将prim_threatened_aggregate代理为损坏，输出95.56而题库0.0465。先核对字段和比例尺度，再核对算法；不把代理当真实损坏。"
+        ],
+        "en": [
+          "Concentration of housing impact",
+          "Filter 2008; deduplicate incidents; sort damage descending; accumulate 90%; find the minimum incident share",
+          "2008; at least 90% of residential damage; fire-count denominator; two decimals",
+          "Shares residential-field interpretation with hard-18 and incident-deduplication steps with easy-8.",
+          "Do not call threatened houses damaged houses without justification. Zero-impact fires, deduplication, and sort direction affect the share.",
+          "The previous run used prim_threatened_aggregate as damage and returned 95.56 versus 0.0465. Check the field and percentage scale before the algorithm. Do not treat the proxy as observed damage."
+        ]
+      },
+      "source_headers": {
+        "noaa_wildfires.csv": [
+          "start_year",
+          "region_ind",
+          "incident_number",
+          "avrh_mean",
+          "wind_med",
+          "erc_med",
+          "rain_sum",
+          "region",
+          "state",
+          "incident_name",
+          "cause",
+          "dominant_strategy_25_s",
+          "dominant_strategy_50_s",
+          "dominant_strategy_75_s",
+          "subdom_strategy",
+          "start_date",
+          "controlled_date",
+          "duration",
+          "prim_threatened_aggregate",
+          "comm_threatened_aggregate",
+          "outb_threatened_aggregate",
+          "injuries_to_date_last",
+          "fatalities_last",
+          "latitude",
+          "longitude",
+          "start_day_of_year",
+          "control_year",
+          "control_day_of_year",
+          "gt_100",
+          "dom_strat_ind_75",
+          "dom_strat_ind_25",
+          "dom_strat_ind_50",
+          "station_verified_in_psa",
+          "hec",
+          "cause_ind",
+          "total_fire_region",
+          "total_fire_west"
+        ],
+        "noaa_wildfires_variabledescrip.csv": [
+          "Variable Name",
+          "Young et al. 2020, Table 1",
+          "Alternative description"
+        ]
+      }
+    }
+  ]
+}
