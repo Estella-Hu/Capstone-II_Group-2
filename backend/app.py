@@ -27,6 +27,9 @@ if not (UPSTREAM / "src/pneuma_seeker/main.py").exists():
 sys.path.insert(0, str(UPSTREAM / "src"))
 os.chdir(UPSTREAM / "src/pneuma_seeker")
 
+from backend.model_provider import install_model_provider  # noqa: E402
+install_model_provider()
+
 from pneuma_seeker.main import app, lifespan as upstream_lifespan  # noqa: E402
 from backend.schema_memory import init_db, router  # noqa: E402
 from backend.schema_chat import install_context_prompt, router as schema_chat_router  # noqa: E402

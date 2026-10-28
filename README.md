@@ -28,3 +28,9 @@ See [Schema Memory setup and API](docs/SCHEMA_MEMORY.md). Run `python -m uvicorn
 For automatic, owner-scoped PostgreSQL logging of every UI/API conversation,
 memory snapshots, execution evidence, and separate experiment evaluations, see
 [Experiment Logging](docs/EXPERIMENT_LOGGING.md). Logs are independent of Schema Memory.
+
+## User setup and research setup
+
+For ordinary conversations, configure only the execution provider using [User model setup](docs/USER_MODEL_SETUP.md). No scoring account or reference answers are required.
+
+For benchmark runs, extraction, scoring and experiment reports, use the separate [Research workspace](research/README.md). Existing harness scripts and result locations remain compatible.

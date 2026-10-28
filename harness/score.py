@@ -13,10 +13,15 @@ Parts we added ourselves (not in the official code; all must be stated in the re
 """
 import json
 import logging
+import os
+import sys
 from pathlib import Path
 from typing import Any, Callable
 
 HERE = Path(__file__).resolve().parent
+# Support the existing `python harness/run_single_turn.py` entrypoint.
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
 EXTRACT_MODEL = "gpt-4.1-mini"  # answer-extraction model (cheap, different from the agent's o4-mini)
 JUDGE_MODEL = "gpt-5-mini"  # official judge model
 NUMERIC_APPROX_REL_TOL = 0.01  # our own numeric_approximate threshold (confirmed by a human)
@@ -205,6 +210,21 @@ def metric_mse(predicted, target):
 
 
 # ---------------------------------------------------------------- LLM part (injectable, for easy unit testing)
+def _scoring_setting(name, default=None):
+    """Research settings never come from the normal application's .env."""
+    from dotenv import dotenv_values
+    path = Path(os.getenv("RESEARCH_ENV_FILE", str(HERE.parent / "research" / ".env")))
+    values = dotenv_values(path) if path.exists() else {}
+    return os.getenv(name, values.get(name) or default)
+
+
+def _scoring_provider():
+    provider = _scoring_setting("SCORING_PROVIDER", "openai_api")
+    if provider not in {"openai_api", "codex_cli", "claude_cli"}:
+        raise ValueError(f"Unsupported SCORING_PROVIDER: {provider}")
+    return provider
+
+
 def _client():
     import openai
 
@@ -229,6 +249,13 @@ _EXTRACT_SYS = (
 
 def extract_answer(question: str, response_text: str, expected_type: str) -> tuple[Any, dict]:
     """Use one LLM call to turn a free-text reply into the official expected {"answer": ...}. Returns (answer, token usage)."""
+    if _scoring_provider() != "openai_api":
+        from backend.cli_llm import complete
+        text, usage = complete(_scoring_provider(), [
+            {"role": "system", "content": _EXTRACT_SYS},
+            {"role": "user", "content": f"Question: {question}\nExpected type: {expected_type}\n\nReply:\n{response_text}"},
+        ], model=_scoring_setting("SCORING_CLI_MODEL") or None, json_mode=True)
+        return json.loads(text).get("answer"), usage
     r = _client().chat.completions.create(
         model=EXTRACT_MODEL,
         temperature=0,
@@ -250,6 +277,12 @@ def judge_paraphrase(system_answer: str, reference: str) -> tuple[bool | None, d
     shots = json.loads((HERE / "kramabench_paraphrase_prompt.json").read_text())
     messages = [{"role": m["role"], "content": m["content"]} for m in shots]
     messages.append({"role": "user", "content": f'A:"{system_answer}"; B:"{reference}"'})
+    if _scoring_provider() != "openai_api":
+        from backend.cli_llm import complete
+        ans, usage = complete(_scoring_provider(), messages,
+                              model=_scoring_setting("SCORING_CLI_MODEL") or None)
+        normalized = ans.strip().lower().rstrip(".")
+        return ({"yes": True, "no": False}.get(normalized), usage)
     r = _client().chat.completions.create(model=JUDGE_MODEL, messages=messages)
     usage = {"input": r.usage.prompt_tokens, "output": r.usage.completion_tokens}
     ans = r.choices[0].message.content or ""
