@@ -17,6 +17,8 @@ memory_context: ContextVar[list] = ContextVar("schema_memory_context", default=[
 
 
 def retrieve(user_id: str, domain: str, query: str, session_id: str):
+    from backend.schema_relevance import filter_by_score, minimum_score
+    threshold = minimum_score()
     # PostgreSQL text search requires neither an embedding service nor a new index.
     with connect() as conn:
         rows = conn.execute("""
@@ -34,8 +36,11 @@ def retrieve(user_id: str, domain: str, query: str, session_id: str):
             ORDER BY score DESC, created_at DESC, memory_id
             LIMIT 3
         """, (user_id, domain, session_id, query)).fetchall()
+        candidates = rows
+        rows = filter_by_score(rows, threshold)
+        # A configured score gate must not be bypassed by unscored recent records.
         # Short references to past work have little vocabulary to rank by.
-        if not rows and any(marker in query.lower() for marker in (
+        if threshold is None and not rows and any(marker in query.lower() for marker in (
             "last time", "as before", "same as", "previous", "지난번", "이전처럼",
         )):
             rows = conn.execute("""
@@ -44,6 +49,18 @@ def retrieve(user_id: str, domain: str, query: str, session_id: str):
                   AND status <> 'purged'
                 ORDER BY created_at DESC, memory_id LIMIT 3
             """, (user_id, domain, session_id)).fetchall()
+    if threshold is not None:
+        from backend.experiment_trace import trace_context
+        trace = trace_context.get()
+        if trace is not None:
+            trace["schema_relevance_filter"] = {
+                "minimum_score": threshold,
+                "before_count": len(candidates), "after_count": len(rows),
+                "candidates": [{"memory_id": str(row["memory_id"]),
+                    "score": float(row["score"]) if row.get("score") is not None else None,
+                    "retained": any(row is kept for kept in rows)} for row in candidates],
+                "unscored_fallback_disabled": True,
+            }
     for row in rows:
         row.pop("document", None)
         row.pop("terms", None)
