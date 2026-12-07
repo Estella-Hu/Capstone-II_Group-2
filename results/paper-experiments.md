@@ -13,3 +13,11 @@ The tables link to the specific runs used in the paper.
 The single-turn No Memory v1 score table is filtered to its 43 test questions. The 20 history-stage questions were outside the paper comparison.
 
 Score tables preserve the recorded task-level judgments and omit response text, diagnostic errors, and session identifiers. Configuration files retain the settings relevant to the reported comparison.
+
+## Code used for the experiments
+
+Each linked run has a `source_snapshots/` directory with the available Python source captured for that run. The archive includes the Pneuma adaptations for memory retrieval and prompt injection, memory admission, experiment tracing, and the launch and scoring scripts. `run_files/` preserves distinct copies found in the run directory or runtime directory. [Source hashes](paper-experiment-source-hashes.json) identify the local source and the shared copy.
+
+For the multi-turn admission gate, see [the validator](o3_growing_memory_multiturn_v4/source_snapshots/schema_validation.py), [the Schema Memory save and retrieval implementation](o3_growing_memory_multiturn_v4/source_snapshots/schema_memory.py), and [the prompt integration](o3_growing_memory_multiturn_v4/source_snapshots/schema_chat.py). The save route records all validation decisions and admits only `PASS` records to memory.
+
+The snapshots are historical source archives. Replaying them requires the Pneuma revision recorded in the run configuration, the original dependencies and input data, and fresh output paths. Home-directory paths and Korean retrieval aliases were removed from the shared copies. Provider model IDs removed from scoring code can be supplied through `EXPERIMENT_EXTRACT_MODEL` and `EXPERIMENT_JUDGE_MODEL`. Model-family compatibility and the older optional startup entry point use `EXPERIMENT_REASONING_MODEL_PREFIX` and `EXPERIMENT_AGENT_ENTRYPOINT` when needed.
