@@ -1,0 +1,12 @@
+{
+  "model": "o3-2025-04-16",
+  "initial_count": 20,
+  "initial_sha256": "7282d57d66c2bdbceb5a69925317438dc2f5a5754945fd8932bf3edfece52e39",
+  "evaluation_count": 43,
+  "evaluation_schema_retrieval": true,
+  "knowledge_store": false,
+  "lifecycle": "off",
+  "deadline_s": 1500,
+  "automatic_agent_retries": false,
+  "fresh_sessions": true
+}

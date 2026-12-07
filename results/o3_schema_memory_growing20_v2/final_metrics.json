@@ -1,0 +1,16 @@
+{
+  "n": 43,
+  "strict_correct": 22,
+  "strict_accuracy_pct": 51.162790697674424,
+  "f1_partial_quality_pct": 52.32558139534884,
+  "expanded_paper_aligned_proxy_pct": 58.25271572188423,
+  "initial_memory_count": 20,
+  "saved_evaluation_memories": 41,
+  "final_memory_count": 61,
+  "time": {
+    "total_s": 3800.933,
+    "mean_s": 88.39379069767442,
+    "median_s": 86.32,
+    "note": "Answer request times; excludes ingestion, snapshots, grading, history construction and packaging."
+  }
+}

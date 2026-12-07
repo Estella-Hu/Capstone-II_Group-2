@@ -1,0 +1,24 @@
+{
+  "n": 43,
+  "strict_correct": 24,
+  "strict_accuracy_pct": 55.81395348837209,
+  "f1_partial_quality_pct": 57.36434108527132,
+  "expanded_paper_aligned_proxy_pct": 62.469189934503376,
+  "time": {
+    "total_s": 3954.22,
+    "mean_s": 91.95860465116279,
+    "median_s": 85.301,
+    "note": "Question request time only; excludes history preparation, grading and packaging."
+  },
+  "correct_to_wrong": [
+    "legal-easy-19",
+    "legal-hard-16",
+    "environment-easy-4"
+  ],
+  "wrong_to_correct": [
+    "environment-hard-15",
+    "environment-hard-19",
+    "environment-hard-7",
+    "legal-hard-29"
+  ]
+}

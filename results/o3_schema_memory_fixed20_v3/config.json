@@ -1,0 +1,21 @@
+{
+  "model": "o3-2025-04-16",
+  "upstream_commit": "de2ef5c4eefba2658cb7960574c595b1a67db2d2",
+  "deadline_s": 1500,
+  "plan_mode": false,
+  "use_memory": false,
+  "lifecycle": "off",
+  "history_count": 20,
+  "extract_model": "OpenAI 4.1 mini",
+  "judge_model": "OpenAI 5 mini",
+  "reasoning_effort": "not explicitly supplied; same upstream/provider default as No Memory",
+  "use_schema_memory": true,
+  "evaluation_count": 43,
+  "frozen_content_sha256": "7282d57d66c2bdbceb5a69925317438dc2f5a5754945fd8932bf3edfece52e39",
+  "single_original_user_turn": true,
+  "automatic_retries": false,
+  "experiment_version": "v3",
+  "experiment_condition": "schema_memory_fixed20",
+  "evaluation_memory_writes": false,
+  "fresh_sessions_required": true
+}

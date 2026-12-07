@@ -1,0 +1,30 @@
+{
+  "legal": {
+    "scored": 19,
+    "strict_correct": 9.0,
+    "strict_accuracy_pct": 47.36842105263158,
+    "paper_aligned_pct": 47.36842105263158,
+    "prior_frozen_strict_on_same_questions": 9.0
+  },
+  "wildfire": {
+    "scored": 12,
+    "strict_correct": 6.0,
+    "strict_accuracy_pct": 50.0,
+    "paper_aligned_pct": 73.21919719681024,
+    "prior_frozen_strict_on_same_questions": 5.0
+  },
+  "environment": {
+    "scored": 12,
+    "strict_correct": 9.0,
+    "strict_accuracy_pct": 75.0,
+    "paper_aligned_pct": 77.77777777777779,
+    "prior_frozen_strict_on_same_questions": 8.0
+  },
+  "ALL43": {
+    "scored": 43,
+    "strict_correct": 24.0,
+    "strict_accuracy_pct": 55.81395348837209,
+    "paper_aligned_pct": 63.068923248722236,
+    "prior_frozen_strict_on_same_questions": 22.0
+  }
+}
