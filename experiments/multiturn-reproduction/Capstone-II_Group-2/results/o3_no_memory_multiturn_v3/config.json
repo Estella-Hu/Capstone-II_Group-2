@@ -1,0 +1,30 @@
+{
+  "condition": "no_memory",
+  "model": "o3-2025-04-16",
+  "judge_model": "claude-sonnet-4-6",
+  "judge_transport": "local_claude_cli",
+  "judge_cli_version": "2.1.325 (Claude Code)",
+  "judge_temperature": "CLI default; API temperature=0 unavailable",
+  "runs": 1,
+  "evaluation_questions": 20,
+  "use_memory": false,
+  "plan_mode": false,
+  "claude_clarification": false,
+  "memory_writes": false,
+  "prompt_protocol": "fixed README ladders; same chat within question; fresh chat per question/run",
+  "deadline_seconds_per_turn": 1500,
+  "data_commit": "b2e0d77540263f8b6119f977fe79a8c4386b5a02",
+  "data_directory": "./multiturn/datasets",
+  "data_sha256": {
+    "archeology": "bb3338f57983ea29996eda253b84745299465d5c58cec25483f378db662dd6d1",
+    "environment": "12244b41e391d926ca15141e85205d0b128bee6b0c4377a9cee0fdb9959076a8"
+  },
+  "hard2_acceptance": "37.95 percent, reproduced on pinned original data; original source preserved",
+  "upstream_commit": "de2ef5c4eefba2658cb7960574c595b1a67db2d2",
+  "automatic_agent_retries": false,
+  "logging_limits": [
+    "execution previews bounded by upstream",
+    "private provider reasoning unavailable",
+    "component usage may omit some calls"
+  ]
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "source": "data/archeology/input/climateMeasurements.xlsx",
+    "local": "pneuma-seeker-untouched/data_src/archeology/dataset/climateMeasurements.xlsx",
+    "status": "missing/transformed"
+  },
+  {
+    "source": "data/archeology/input/conflict_brecke.csv",
+    "local": "pneuma-seeker-untouched/data_src/archeology/dataset/conflict_brecke.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/archeology/input/radiocarbon_database_regional.xlsx",
+    "local": "pneuma-seeker-untouched/data_src/archeology/dataset/radiocarbon_database_regional.xlsx",
+    "status": "missing/transformed"
+  },
+  {
+    "source": "data/archeology/input/roman_cities.csv",
+    "local": "pneuma-seeker-untouched/data_src/archeology/dataset/roman_cities.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/archeology/input/worldcities.csv",
+    "local": "pneuma-seeker-untouched/data_src/archeology/dataset/worldcities.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/boston-harbor-beaches.txt",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/boston_harbor_beaches.txt",
+    "status": "missing/transformed"
+  },
+  {
+    "source": "data/environment/input/carson_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/carson_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/city_point_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/city_point_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/constitution_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/constitution_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/environmental-justice-populations.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/environmental-justice-populations.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/m_street_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/m_street_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/malibu_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/malibu_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/monthly_precipitations_amherst.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/monthly_precipitations_amherst.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/monthly_precipitations_ashburnham.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/monthly_precipitations_ashburnham.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/monthly_precipitations_boston.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/monthly_precipitations_boston.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/monthly_precipitations_chatham.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/monthly_precipitations_chatham.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/pleasure_bay_and_castle_island_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/pleasure_bay_and_castle_island_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/precipitations_beaches_community.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/precipitations_beaches_community.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/tenean_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/tenean_beach_datasheet.csv",
+    "status": "different"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2002.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2002.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2003.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2003.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2004.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2004.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2005.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2005.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2006.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2006.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2007.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2007.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2008.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2008.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2009.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2009.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2010.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2010.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2011.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2011.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2012.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2012.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2013.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2013.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2014.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2014.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2015.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2015.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2016.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2016.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2017.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2017.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2018.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2018.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2019.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2019.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2020.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2020.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2021.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2021.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2022.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2022.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/water-body-testing-2023.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/water-body-testing-2023.csv",
+    "status": "exact"
+  },
+  {
+    "source": "data/environment/input/wollaston_beach_datasheet.csv",
+    "local": "pneuma-seeker-untouched/data_src/environment/dataset/wollaston_beach_datasheet.csv",
+    "status": "different"
+  }
+]
