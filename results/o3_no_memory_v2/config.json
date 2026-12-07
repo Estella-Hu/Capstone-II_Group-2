@@ -1,0 +1,16 @@
+{
+  "model": "o3-2025-04-16",
+  "upstream_commit": "de2ef5c4eefba2658cb7960574c595b1a67db2d2",
+  "deadline_s": 1500,
+  "extract_model": "OpenAI 4.1 mini",
+  "judge_model": "OpenAI 5 mini",
+  "reasoning_effort": "not explicitly supplied; upstream/provider default",
+  "experiment_version": "v2",
+  "experiment_condition": "no_memory",
+  "evaluation_count": 43,
+  "initial_memory_count": 0,
+  "use_memory": false,
+  "use_schema_memory": false,
+  "evaluation_memory_writes": false,
+  "automatic_retries": false
+}

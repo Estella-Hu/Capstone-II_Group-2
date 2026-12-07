@@ -1,0 +1,44 @@
+{
+  "n": 43,
+  "strict_correct": 22,
+  "strict_accuracy_pct": 51.162790697674424,
+  "f1_partial_quality_pct": 53.17829457364341,
+  "expanded_paper_aligned_proxy_pct": 61.37817612967631,
+  "time": {
+    "total_s": 4711.816,
+    "mean_s": 109.57711627906977,
+    "median_s": 97.945,
+    "min_s": 56.49,
+    "max_s": 227.128,
+    "no_memory_total_s": 5103.6359999999995,
+    "no_memory_mean_s": 118.68920930232558,
+    "note": "Selected valid request durations; excludes original failed attempts, grading, credit interruption and history construction."
+  },
+  "correct_to_wrong": [
+    "legal-hard-22",
+    "legal-easy-19",
+    "wildfire-hard-10",
+    "legal-hard-16",
+    "environment-hard-18"
+  ],
+  "wrong_to_correct": [
+    "environment-hard-19",
+    "wildfire-hard-6",
+    "legal-hard-7",
+    "environment-hard-7"
+  ],
+  "vs_original_fixed": {
+    "strict_correct": 22,
+    "gains": [
+      "environment-hard-19",
+      "legal-hard-7",
+      "legal-easy-4"
+    ],
+    "losses": [
+      "legal-hard-22",
+      "wildfire-hard-10",
+      "environment-hard-18"
+    ]
+  },
+  "attempt_selection": "first12 attempt_1, remaining31 attempt_2; see selected_attempts.json"
+}

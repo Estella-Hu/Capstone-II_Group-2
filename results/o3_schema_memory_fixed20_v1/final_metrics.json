@@ -1,0 +1,26 @@
+{
+  "n": 43,
+  "strict_correct": 22,
+  "strict_accuracy_pct": 51.16279069767442,
+  "f1_partial_quality_pct": 52.32558139534884,
+  "expanded_paper_aligned_proxy_pct": 58.38281586918795,
+  "time": {
+    "total_s": 5204.025,
+    "mean_s": 121.02383720930233,
+    "median_s": 116.882,
+    "min_s": 71.841,
+    "max_s": 216.866,
+    "no_memory_total_s": 5103.6359999999995,
+    "no_memory_mean_s": 118.68920930232558,
+    "note": "Answer processing time; excludes grading, billing interruption, and 20-history construction. Structured audit logging adds overhead."
+  },
+  "correct_to_wrong": [
+    "legal-easy-19",
+    "legal-hard-16",
+    "legal-easy-4"
+  ],
+  "wrong_to_correct": [
+    "wildfire-hard-6",
+    "environment-hard-7"
+  ]
+}

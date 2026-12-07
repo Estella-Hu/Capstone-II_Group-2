@@ -1,0 +1,10 @@
+{
+  "n": 43,
+  "strict_correct": 21,
+  "strict_accuracy_pct": 48.837209302325576,
+  "f1_partial_quality_pct": 48.837209302325576,
+  "expanded_paper_aligned_proxy_pct": 52.16308748171159,
+  "initial_memory_count": 0,
+  "final_memory_count": 0,
+  "total_question_seconds": 4650.738
+}
