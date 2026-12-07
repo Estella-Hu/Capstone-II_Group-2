@@ -1,0 +1,7 @@
+condition,run_directory,solved,tasks
+session_only,o3_no_memory_multiturn_v1,12,20
+session_only,o3_no_memory_multiturn_v2,13,20
+session_only,o3_no_memory_multiturn_v3,13,20
+validated_growing_memory,o3_growing_memory_multiturn_v2,15,20
+validated_growing_memory,o3_growing_memory_multiturn_v3,13,20
+validated_growing_memory,o3_growing_memory_multiturn_v4,17,20

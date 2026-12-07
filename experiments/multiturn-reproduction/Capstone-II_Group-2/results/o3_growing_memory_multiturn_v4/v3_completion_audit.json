@@ -1,0 +1,14 @@
+{
+  "phase": "passed",
+  "train_questions": 12,
+  "eval_questions": 20,
+  "eval_correct": 13,
+  "eval_turns": 133,
+  "audited_turns": 255,
+  "missing_log_files": 0,
+  "schema_memories": {
+    "initial": 0,
+    "post_train": 61,
+    "final": 157
+  }
+}
