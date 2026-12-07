@@ -5,6 +5,10 @@ Existing DuckDB datasets and prebuilt retrieval indices remain in the upstream
 checkout. Neon stores authentication, the existing Knowledge Store, and a new
 `schema_memories` table.
 
+See [the paper experiment guide](../results/paper-experiments.md#relationship-to-the-application-backend)
+for the validated save path used in the multi-turn experiment and its
+relationship to this backend.
+
 ## Run the backend
 
 1. Prepare the pinned upstream checkout and Python dependencies from the README.
