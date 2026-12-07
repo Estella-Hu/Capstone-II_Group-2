@@ -1,0 +1,1317 @@
+{
+  "o3_growing_memory_multiturn_v2/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/client.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/experiment_trace.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/judge.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/launchers/launch_growing_memory_v2.py": {
+    "original_sha256": "0f2f356e1b80fe3185868c48aa986b28106982e2da647424544b0862695168b2",
+    "shared_sha256": "0f2f356e1b80fe3185868c48aa986b28106982e2da647424544b0862695168b2",
+    "source": "multiturn/launch_growing_memory_v2.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/observed_growing_memory.py": {
+    "original_sha256": "b774601e40a7e12dadb1f86a1d5231eaae3830c89bf513987e33fe132940d0c3",
+    "shared_sha256": "b774601e40a7e12dadb1f86a1d5231eaae3830c89bf513987e33fe132940d0c3",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/observed_growing_memory.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/prepare_data.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/run_eval.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/run_growing_memory_v2.py": {
+    "original_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "shared_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/run_growing_memory_v2.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/schema_chat.py": {
+    "original_sha256": "e92c1e26a1ba0a935ca8407d47b5c5176a547f64a48f0206824a3814855f76f9",
+    "shared_sha256": "00bdcafad3672784d64d472a58ae371ecd26b4dd36fcc8333631801c1adc20c9",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/schema_chat.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/schema_lifecycle.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/schema_memory.py": {
+    "original_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "shared_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/schema_memory.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/schema_validation.py": {
+    "original_sha256": "b14d624a0d47d72c929fcfdef180ddadf0c0a56327b8be9da635ae09d617dccc",
+    "shared_sha256": "bdbe485fb49f6cf9557934102629e27e083f9bbf19ba9e3c550e8a2d5b4258ad",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/schema_validation.py"
+  },
+  "o3_growing_memory_multiturn_v2/source_snapshots/start_backend.py": {
+    "original_sha256": "4d7540a4aacd83c8821e3e8f97e4798cd60a22ce6d7a100361f16372c8acb0f6",
+    "shared_sha256": "4d7540a4aacd83c8821e3e8f97e4798cd60a22ce6d7a100361f16372c8acb0f6",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v2/source_snapshots/start_backend.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/client.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/experiment_trace.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/judge.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/observed_growing_memory.py": {
+    "original_sha256": "8ed416c5ed1c5cbd8275e55f487b2852a7705dc3d28c13f0c730a5b34e9462e7",
+    "shared_sha256": "8ed416c5ed1c5cbd8275e55f487b2852a7705dc3d28c13f0c730a5b34e9462e7",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/observed_growing_memory.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/prepare_data.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/run_eval.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/run_files/launch.py": {
+    "original_sha256": "1f4e60b271ca64c93ff73251efb1b434f70c0000d3f761f3bb246d618f795d43",
+    "shared_sha256": "1f4e60b271ca64c93ff73251efb1b434f70c0000d3f761f3bb246d618f795d43",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/launch.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/run_files/runtime/observed_growing_memory.py": {
+    "original_sha256": "7cfbeed26d11cb2e9a1c80796e93681c23a63e198b7528fedd9e9571c5aba302",
+    "shared_sha256": "7cfbeed26d11cb2e9a1c80796e93681c23a63e198b7528fedd9e9571c5aba302",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/runtime/observed_growing_memory.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/run_files/start_backend.py": {
+    "original_sha256": "dc7e8b471c0149fa70dcf9d84ee344fc11b5082826084fcd2b1b9dfe88693c69",
+    "shared_sha256": "dc7e8b471c0149fa70dcf9d84ee344fc11b5082826084fcd2b1b9dfe88693c69",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/start_backend.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/run_growing_memory_v2.py": {
+    "original_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "shared_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/run_growing_memory_v2.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/schema_chat.py": {
+    "original_sha256": "e92c1e26a1ba0a935ca8407d47b5c5176a547f64a48f0206824a3814855f76f9",
+    "shared_sha256": "00bdcafad3672784d64d472a58ae371ecd26b4dd36fcc8333631801c1adc20c9",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/schema_chat.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/schema_lifecycle.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/schema_memory.py": {
+    "original_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "shared_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/schema_memory.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/schema_validation.py": {
+    "original_sha256": "b14d624a0d47d72c929fcfdef180ddadf0c0a56327b8be9da635ae09d617dccc",
+    "shared_sha256": "bdbe485fb49f6cf9557934102629e27e083f9bbf19ba9e3c550e8a2d5b4258ad",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/schema_validation.py"
+  },
+  "o3_growing_memory_multiturn_v3/source_snapshots/start_backend.py": {
+    "original_sha256": "400739fda92baada70e4b40648504a8cc5a8f5bd8cebd2bd1a1bd752ebef92f4",
+    "shared_sha256": "400739fda92baada70e4b40648504a8cc5a8f5bd8cebd2bd1a1bd752ebef92f4",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v3/source_snapshots/start_backend.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/client.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/experiment_trace.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/judge.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/observed_growing_memory.py": {
+    "original_sha256": "8ed416c5ed1c5cbd8275e55f487b2852a7705dc3d28c13f0c730a5b34e9462e7",
+    "shared_sha256": "8ed416c5ed1c5cbd8275e55f487b2852a7705dc3d28c13f0c730a5b34e9462e7",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/observed_growing_memory.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/prepare_data.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/run_eval.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_files/after_v3.py": {
+    "original_sha256": "e0678c08cc3802e959b81ccb25399b9d0487c0258bf61eeefef055b47359fa8e",
+    "shared_sha256": "e0678c08cc3802e959b81ccb25399b9d0487c0258bf61eeefef055b47359fa8e",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/after_v3.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_files/launch.py": {
+    "original_sha256": "d15c2d290cae5203669fc9b44930b415f1576f3fd5aac756752e15ca741e29b2",
+    "shared_sha256": "d15c2d290cae5203669fc9b44930b415f1576f3fd5aac756752e15ca741e29b2",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/launch.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_files/runtime/observed_growing_memory.py": {
+    "original_sha256": "7cfbeed26d11cb2e9a1c80796e93681c23a63e198b7528fedd9e9571c5aba302",
+    "shared_sha256": "7cfbeed26d11cb2e9a1c80796e93681c23a63e198b7528fedd9e9571c5aba302",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/runtime/observed_growing_memory.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_files/start_backend.py": {
+    "original_sha256": "fe7c8f40b71c52f4a4fdfa6e968e14d7399fe574488977a6fb103bb5eb60476f",
+    "shared_sha256": "fe7c8f40b71c52f4a4fdfa6e968e14d7399fe574488977a6fb103bb5eb60476f",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/start_backend.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/run_growing_memory_v2.py": {
+    "original_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "shared_sha256": "8ec1c882d9317f6e6cd1bf8e7d0646fd7ec5bbf118aa8e755c420bf880af97aa",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/run_growing_memory_v2.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/schema_chat.py": {
+    "original_sha256": "e92c1e26a1ba0a935ca8407d47b5c5176a547f64a48f0206824a3814855f76f9",
+    "shared_sha256": "00bdcafad3672784d64d472a58ae371ecd26b4dd36fcc8333631801c1adc20c9",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/schema_chat.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/schema_lifecycle.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/schema_memory.py": {
+    "original_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "shared_sha256": "76ae76f4378f270978410aefca7c55eb7ebc71da026f18c9d139c36e5282c51f",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/schema_memory.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/schema_validation.py": {
+    "original_sha256": "b14d624a0d47d72c929fcfdef180ddadf0c0a56327b8be9da635ae09d617dccc",
+    "shared_sha256": "bdbe485fb49f6cf9557934102629e27e083f9bbf19ba9e3c550e8a2d5b4258ad",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/schema_validation.py"
+  },
+  "o3_growing_memory_multiturn_v4/source_snapshots/start_backend.py": {
+    "original_sha256": "0fb4784c3f6554ee4259859f6514df11b9bdc74ca2ded78d108383c653440fde",
+    "shared_sha256": "0fb4784c3f6554ee4259859f6514df11b9bdc74ca2ded78d108383c653440fde",
+    "source": "Capstone-II_Group-2/results/o3_growing_memory_multiturn_v4/source_snapshots/start_backend.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/client.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/judge.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/launchers/launch_no_memory.py": {
+    "original_sha256": "3ce7b58407d3c86fbb7c2ebbe5926e17b40a98e26505944436ae49b8a91aaa39",
+    "shared_sha256": "3ce7b58407d3c86fbb7c2ebbe5926e17b40a98e26505944436ae49b8a91aaa39",
+    "source": "multiturn/launch_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/observed_no_memory.py": {
+    "original_sha256": "8f844a2039770ca4dcc550768702ef5db320f1751a535b9f861efdfb6fe0d254",
+    "shared_sha256": "8f844a2039770ca4dcc550768702ef5db320f1751a535b9f861efdfb6fe0d254",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/observed_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/prepare_data.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/run_eval.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/run_no_memory.py": {
+    "original_sha256": "8c0a213a9531de40e556092a924d5bc4b38b1ace75115f2657aa27490f8abe69",
+    "shared_sha256": "8c0a213a9531de40e556092a924d5bc4b38b1ace75115f2657aa27490f8abe69",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/run_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v1/source_snapshots/start_backend.py": {
+    "original_sha256": "b6df24b3e1137a82e2af5ee8d5daf846e2a87cec6a3d61aa12e0d3ac5ebc70d3",
+    "shared_sha256": "b6df24b3e1137a82e2af5ee8d5daf846e2a87cec6a3d61aa12e0d3ac5ebc70d3",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v1/source_snapshots/start_backend.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/client.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/judge.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/observed_no_memory.py": {
+    "original_sha256": "9f79df03ee6b501cd9f7dedc4483b603581225eda60e20746e3d6de7a8a40321",
+    "shared_sha256": "9f79df03ee6b501cd9f7dedc4483b603581225eda60e20746e3d6de7a8a40321",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/observed_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/prepare_data.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/run_eval.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/run_no_memory.py": {
+    "original_sha256": "c8df017749bab13c3d51e49411751e51435c0bacad2eed3910a0e91ec09d532c",
+    "shared_sha256": "c8df017749bab13c3d51e49411751e51435c0bacad2eed3910a0e91ec09d532c",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/run_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v2/source_snapshots/start_backend.py": {
+    "original_sha256": "ce87a44de68992f9fa4dfd0e804c66f9941941a1ad9df983b82517f2937c286c",
+    "shared_sha256": "ce87a44de68992f9fa4dfd0e804c66f9941941a1ad9df983b82517f2937c286c",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v2/source_snapshots/start_backend.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/client.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/judge.py": {
+    "original_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "shared_sha256": "ba34f5f833b0a040c4f648bea4990fe9ba737acd7d0808d67e017cdee0ac4015",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/judge.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/observed_no_memory.py": {
+    "original_sha256": "9f79df03ee6b501cd9f7dedc4483b603581225eda60e20746e3d6de7a8a40321",
+    "shared_sha256": "9f79df03ee6b501cd9f7dedc4483b603581225eda60e20746e3d6de7a8a40321",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/observed_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/prepare_data.py": {
+    "original_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "shared_sha256": "94cad96cc05aeb1677eb994cbc3b5868ae65db4062713755db22b731a1614930",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/prepare_data.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/run_eval.py": {
+    "original_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "shared_sha256": "b6fe8eeaba42fee1e4547fba1a7a0fc54527c3a53203f8f6ace596655681e7fc",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/run_eval.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/run_no_memory.py": {
+    "original_sha256": "c8df017749bab13c3d51e49411751e51435c0bacad2eed3910a0e91ec09d532c",
+    "shared_sha256": "c8df017749bab13c3d51e49411751e51435c0bacad2eed3910a0e91ec09d532c",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/run_no_memory.py"
+  },
+  "o3_no_memory_multiturn_v3/source_snapshots/start_backend.py": {
+    "original_sha256": "795a650021c5ed0088b87833ffe1a2285dc12d2508231549437674ceddce52cf",
+    "shared_sha256": "795a650021c5ed0088b87833ffe1a2285dc12d2508231549437674ceddce52cf",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_multiturn_v3/source_snapshots/start_backend.py"
+  },
+  "o3_no_memory_v1/source_snapshots/finalize_o3_report.py": {
+    "original_sha256": "f956a586ce4033a96f91fe853b99d27a3b77968dc16f0109af38bfaf446f3dd8",
+    "shared_sha256": "95278eedfc9873755b50d49679a79dc9b6ce3f525cf68a0392eaf000173e203e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v1/source_snapshots/finalize_o3_report.py"
+  },
+  "o3_no_memory_v1/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_no_memory_v1/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v1/source_snapshots/lineage.py"
+  },
+  "o3_no_memory_v1/source_snapshots/run_o3_baseline.py": {
+    "original_sha256": "83551fb0bbf469d69dbac5dc77b91537ae87d38550c1a7c5d6b2aec6db01c8e7",
+    "shared_sha256": "9299067da4fc495f1499cea38f208ec08aa3e327377287c7b94657b9da284898",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v1/source_snapshots/run_o3_baseline.py"
+  },
+  "o3_no_memory_v1/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v1/source_snapshots/score.py"
+  },
+  "o3_no_memory_v1/source_snapshots/start.py": {
+    "original_sha256": "dc04ab4661825b5c97a89d8977354d9c2e23a304cf756cb44b973f749d6dd897",
+    "shared_sha256": "562f69f02e35ed5060ad90fe6ac5f5e40d3eb2afd3c226e24d73af13da0decb9",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v1/source_snapshots/start.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend___init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend___init__.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_app.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_conversation_logging.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_database.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_experiment_logging.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_experiment_trace.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_grounded_response.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_model_compat.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_schema_chat.py": {
+    "original_sha256": "69e5f1de1e7a07163cd8b5f3a97c8caf7ce6a35bfa863c26299a18c0dd008b24",
+    "shared_sha256": "8e135a4f5c469b831bdc11908570d1596d3c2335b6133741ae53b1cecb7e6335",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_schema_chat.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_schema_experiment_app.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_schema_lifecycle.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_schema_memory.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_schema_policy.py"
+  },
+  "o3_no_memory_v2/source_snapshots/backend_single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/backend_single_turn_policy.py"
+  },
+  "o3_no_memory_v2/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/client.py"
+  },
+  "o3_no_memory_v2/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_no_memory_v2/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/lineage.py"
+  },
+  "o3_no_memory_v2/source_snapshots/run_no_memory.py": {
+    "original_sha256": "e6f6ba8c0709f5cd5bdaaec948f915a262b35f91b5c98b3005633db0cb1c3c82",
+    "shared_sha256": "e6f6ba8c0709f5cd5bdaaec948f915a262b35f91b5c98b3005633db0cb1c3c82",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/run_no_memory.py"
+  },
+  "o3_no_memory_v2/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/run_single_turn.py"
+  },
+  "o3_no_memory_v2/source_snapshots/runtime/observed_no_memory.py": {
+    "original_sha256": "d818388b9154dc5e33474d47b99f3235c16854e21d64710a4ef594d3065ae809",
+    "shared_sha256": "d818388b9154dc5e33474d47b99f3235c16854e21d64710a4ef594d3065ae809",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/runtime/observed_no_memory.py"
+  },
+  "o3_no_memory_v2/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/score.py"
+  },
+  "o3_no_memory_v2/source_snapshots/start.py": {
+    "original_sha256": "84211955a13021efa8a013213f420c6f3b992a98d117935ca5358a94ca7b5729",
+    "shared_sha256": "101f4ef8816b983bc06ffb931f80c0b00559d119999d04ad099792833bd1d3e0",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/start.py"
+  },
+  "o3_no_memory_v2/source_snapshots/transport.py": {
+    "original_sha256": "876115b4a217a1f005644d8cd5931b5575605d2e0cfcf5bfcc50d09e72737c8d",
+    "shared_sha256": "d72dcdb415f1f11375a5499582400fff48eda4febd86027cf8dccd471c7fb102",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v2/source_snapshots/transport.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend___init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend___init__.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_app.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_conversation_logging.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_database.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_experiment_logging.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_experiment_trace.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_grounded_response.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_model_compat.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_schema_chat.py": {
+    "original_sha256": "69e5f1de1e7a07163cd8b5f3a97c8caf7ce6a35bfa863c26299a18c0dd008b24",
+    "shared_sha256": "8e135a4f5c469b831bdc11908570d1596d3c2335b6133741ae53b1cecb7e6335",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_schema_chat.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_schema_experiment_app.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_schema_lifecycle.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_schema_memory.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_schema_policy.py"
+  },
+  "o3_no_memory_v3/source_snapshots/backend_single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/backend_single_turn_policy.py"
+  },
+  "o3_no_memory_v3/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/client.py"
+  },
+  "o3_no_memory_v3/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_no_memory_v3/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/lineage.py"
+  },
+  "o3_no_memory_v3/source_snapshots/run_files/transport.py": {
+    "original_sha256": "7104ed11fd688ad4063a5a0da71f24678b93fac22c86b9cdcebae6740b6e6966",
+    "shared_sha256": "342fcf204e73e7cb2e31caf8906ad150d730aa761a58b76a2ec733cf8239ee29",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/transport.py"
+  },
+  "o3_no_memory_v3/source_snapshots/run_no_memory.py": {
+    "original_sha256": "e6f6ba8c0709f5cd5bdaaec948f915a262b35f91b5c98b3005633db0cb1c3c82",
+    "shared_sha256": "e6f6ba8c0709f5cd5bdaaec948f915a262b35f91b5c98b3005633db0cb1c3c82",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/run_no_memory.py"
+  },
+  "o3_no_memory_v3/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/run_single_turn.py"
+  },
+  "o3_no_memory_v3/source_snapshots/runtime/observed_no_memory.py": {
+    "original_sha256": "d818388b9154dc5e33474d47b99f3235c16854e21d64710a4ef594d3065ae809",
+    "shared_sha256": "d818388b9154dc5e33474d47b99f3235c16854e21d64710a4ef594d3065ae809",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/runtime/observed_no_memory.py"
+  },
+  "o3_no_memory_v3/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/score.py"
+  },
+  "o3_no_memory_v3/source_snapshots/start.py": {
+    "original_sha256": "84211955a13021efa8a013213f420c6f3b992a98d117935ca5358a94ca7b5729",
+    "shared_sha256": "101f4ef8816b983bc06ffb931f80c0b00559d119999d04ad099792833bd1d3e0",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/start.py"
+  },
+  "o3_no_memory_v3/source_snapshots/transport.py": {
+    "original_sha256": "3dd3aa0cfb85dca294891d0c8397bf70cde078d0e0fa879fd7f21d87a7f4ac0b",
+    "shared_sha256": "849dcb6e64d88972834b81795f07d6bdd7be3c93a22f94633addfcb2b2a6ba45",
+    "source": "Capstone-II_Group-2/results/o3_no_memory_v3/source_snapshots/transport.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/build_histories.py": {
+    "original_sha256": "4171c1fed32bbc151f92cde354dbb8b8f4745f9cefe5649cda7242eafff3147a",
+    "shared_sha256": "4171c1fed32bbc151f92cde354dbb8b8f4745f9cefe5649cda7242eafff3147a",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/build_histories.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/evaluate_fixed43.py": {
+    "original_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "shared_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/evaluate_fixed43.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/evaluation_transport.py": {
+    "original_sha256": "ef1e46bc8c8b5584d92633e831888d8950c6f6db7d540459fafda5446c3525e3",
+    "shared_sha256": "ef1e46bc8c8b5584d92633e831888d8950c6f6db7d540459fafda5446c3525e3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/evaluation_transport.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/finalize_preparation.py": {
+    "original_sha256": "ee42fdeac0476519fa40a9884018f22c1df4d3fd29edf121ae0b25884d3ffcc4",
+    "shared_sha256": "8472d1231264dc280989b8fb2f605030faf2449bc21c541e874c262df4a09247",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/finalize_preparation.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/freeze_reviewed.py": {
+    "original_sha256": "94d3186975e99054a5bcd286880730d932578a52f731627b0ce6f4a794ffc017",
+    "shared_sha256": "94d3186975e99054a5bcd286880730d932578a52f731627b0ce6f4a794ffc017",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/freeze_reviewed.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/history_transport.py": {
+    "original_sha256": "364da126d114e87be8b0aa4ffcc8bf0b8533cdbc90520ae3298392eb31a16a4d",
+    "shared_sha256": "364da126d114e87be8b0aa4ffcc8bf0b8533cdbc90520ae3298392eb31a16a4d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/history_transport.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/matched_schema_app.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/prepare.py": {
+    "original_sha256": "f04b831d7deb83045b50ab84770bf9cc763b4329c4d4da8f55ecfd62b9442543",
+    "shared_sha256": "f04b831d7deb83045b50ab84770bf9cc763b4329c4d4da8f55ecfd62b9442543",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/prepare.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/run_corrections.py": {
+    "original_sha256": "9fc716fae8abe4c159d926c0d52ff7c6ccabdd2283b6d6bc4281d4fc66f8783e",
+    "shared_sha256": "9fc716fae8abe4c159d926c0d52ff7c6ccabdd2283b6d6bc4281d4fc66f8783e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/run_corrections.py"
+  },
+  "o3_schema_memory_fixed20_v1/source_snapshots/start.py": {
+    "original_sha256": "d0ea8b829c5c912094a23105c7ec100d01619b135b9438f3292357a4f74ec749",
+    "shared_sha256": "d0ea8b829c5c912094a23105c7ec100d01619b135b9438f3292357a4f74ec749",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v1/source_snapshots/start.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/client.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/evaluation_transport.py": {
+    "original_sha256": "07a9b05b581b0e54316899e5a70a830ed032daf7b3a8597b75b7aa033c56bc57",
+    "shared_sha256": "b18400048bf41a6215d3c55fc77396f8a35067d20b4978e4590ba0481469cb9e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/evaluation_transport.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/lineage.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/original_fixed_evaluator.py": {
+    "original_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "shared_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/original_fixed_evaluator.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_files/evaluation_transport.py": {
+    "original_sha256": "972120c040141c041b7f4e2088411331e3b0b2b447aee82daeb868893dde7293",
+    "shared_sha256": "8ee1b1c6a49f11e68a2ca8fc89cf3e7017f9d4e8381cecec576f5d8feb2d951e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/evaluation_transport.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_files/run_fixed.py": {
+    "original_sha256": "21f37573e51e2b7d22ef46a47982e3344b632cb1c7bbf3f08ea52fc924137a46",
+    "shared_sha256": "21f37573e51e2b7d22ef46a47982e3344b632cb1c7bbf3f08ea52fc924137a46",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/run_fixed.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_fixed.py": {
+    "original_sha256": "1ff892750d71fdd97cdfbb2c657abab83762c73cfc036b491dd916c4e4cc35fc",
+    "shared_sha256": "1ff892750d71fdd97cdfbb2c657abab83762c73cfc036b491dd916c4e4cc35fc",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_fixed.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/run_single_turn.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/__init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/__init__.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/app.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/conversation_logging.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/database.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/experiment_logging.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/experiment_trace.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/grounded_response.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/model_compat.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_chat.py": {
+    "original_sha256": "06d8d1d4bc7e8e769c3d934b4c34832aafdd1be0a1da5e62257045b17c10080b",
+    "shared_sha256": "73fd5e5f0a9b2bc167d02c4958e52d95668f7138a55dad0747905afb7dba4767",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_chat.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_experiment_app.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_lifecycle.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_memory.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/schema_policy.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/backend/single_turn_policy.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/runtime/matched_schema_app.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/score.py"
+  },
+  "o3_schema_memory_fixed20_v2/run_01/source_snapshots/start.py": {
+    "original_sha256": "1bc4cb0bb05494b85b8b2dcc0ac189c2112e7c305091d52692492e384b264dbf",
+    "shared_sha256": "dc2734625fb15d72414a57ee31411ffae6d6dbac19be7e66d422e54dbb4be7f4",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v2/run_01/source_snapshots/start.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/client.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/evaluation_transport.py": {
+    "original_sha256": "834236b424968c8983e2a768559107f056176e3db768f8515c4ac1d2e8a466de",
+    "shared_sha256": "13601d76c94af2a321a46745657e72cef23d953ca5ab8fb6a386c936096f7c3d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/evaluation_transport.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/finalize_artifacts.py": {
+    "original_sha256": "6a5931170c5c86458b277a60599bd148c5c9a88e5e86aaa70e14d5e322443a7c",
+    "shared_sha256": "6a5931170c5c86458b277a60599bd148c5c9a88e5e86aaa70e14d5e322443a7c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/finalize_artifacts.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/lineage.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/original_fixed_evaluator.py": {
+    "original_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "shared_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/original_fixed_evaluator.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/prepare_fixed20_v3.py": {
+    "original_sha256": "bfdf5344d88e3c8b5c83fd1d50cbf38329c5e6f5091c06768acc12590c3d2f5e",
+    "shared_sha256": "bfdf5344d88e3c8b5c83fd1d50cbf38329c5e6f5091c06768acc12590c3d2f5e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/prepare_fixed20_v3.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/run_fixed.py": {
+    "original_sha256": "929981a4b44036d2d018d986e71328a3bcf4dbd7d624b11182a910ecb60ae958",
+    "shared_sha256": "929981a4b44036d2d018d986e71328a3bcf4dbd7d624b11182a910ecb60ae958",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/run_fixed.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/run_single_turn.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/__init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/__init__.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/app.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/conversation_logging.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/database.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/experiment_logging.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/experiment_trace.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/grounded_response.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/model_compat.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_chat.py": {
+    "original_sha256": "06d8d1d4bc7e8e769c3d934b4c34832aafdd1be0a1da5e62257045b17c10080b",
+    "shared_sha256": "73fd5e5f0a9b2bc167d02c4958e52d95668f7138a55dad0747905afb7dba4767",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_chat.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_experiment_app.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_lifecycle.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_memory.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/schema_policy.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/backend/single_turn_policy.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/runtime/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/runtime/matched_schema_app.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/score.py"
+  },
+  "o3_schema_memory_fixed20_v3/source_snapshots/start.py": {
+    "original_sha256": "1bc4cb0bb05494b85b8b2dcc0ac189c2112e7c305091d52692492e384b264dbf",
+    "shared_sha256": "dc2734625fb15d72414a57ee31411ffae6d6dbac19be7e66d422e54dbb4be7f4",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_fixed20_v3/source_snapshots/start.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/__init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/__init__.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/app.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/build_histories.py": {
+    "original_sha256": "4171c1fed32bbc151f92cde354dbb8b8f4745f9cefe5649cda7242eafff3147a",
+    "shared_sha256": "4171c1fed32bbc151f92cde354dbb8b8f4745f9cefe5649cda7242eafff3147a",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/build_histories.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/build_restored_runner.py": {
+    "original_sha256": "41ab0913f5b035ed3c655891288f4f14e9b6b4b46b8c5b21c850efd7db27b149",
+    "shared_sha256": "41ab0913f5b035ed3c655891288f4f14e9b6b4b46b8c5b21c850efd7db27b149",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/build_restored_runner.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/conversation_logging.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/create_growing_runner.py": {
+    "original_sha256": "9a2d66fabd3338287cbab9e5296d1c1cedae008b001a477103b253fa650c2883",
+    "shared_sha256": "9a2d66fabd3338287cbab9e5296d1c1cedae008b001a477103b253fa650c2883",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/create_growing_runner.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/database.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/evaluate_fixed43.py": {
+    "original_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "shared_sha256": "8539c55fe5ad1ed65b7ae4c1903f17755136f6a4a98cedbe3678a4e13ba6f1dd",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/evaluate_fixed43.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/evaluation_transport.py": {
+    "original_sha256": "ef1e46bc8c8b5584d92633e831888d8950c6f6db7d540459fafda5446c3525e3",
+    "shared_sha256": "ef1e46bc8c8b5584d92633e831888d8950c6f6db7d540459fafda5446c3525e3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/evaluation_transport.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/experiment_logging.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/experiment_trace.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/finalize_preparation.py": {
+    "original_sha256": "ee42fdeac0476519fa40a9884018f22c1df4d3fd29edf121ae0b25884d3ffcc4",
+    "shared_sha256": "8472d1231264dc280989b8fb2f605030faf2449bc21c541e874c262df4a09247",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/finalize_preparation.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/freeze_reviewed.py": {
+    "original_sha256": "94d3186975e99054a5bcd286880730d932578a52f731627b0ce6f4a794ffc017",
+    "shared_sha256": "94d3186975e99054a5bcd286880730d932578a52f731627b0ce6f4a794ffc017",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/freeze_reviewed.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/grounded_response.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/growing_transport.py": {
+    "original_sha256": "b3ce1894b633f23b5532164b53bcab4c2a62dad39398124d0c5d3c64a67d722c",
+    "shared_sha256": "86760f0043d565441ca5a6cdd743a2811097ae5161ac4dd989cab55f2986514c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/growing_transport.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/history_transport.py": {
+    "original_sha256": "364da126d114e87be8b0aa4ffcc8bf0b8533cdbc90520ae3298392eb31a16a4d",
+    "shared_sha256": "364da126d114e87be8b0aa4ffcc8bf0b8533cdbc90520ae3298392eb31a16a4d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/history_transport.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/matched_schema_app.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/model_compat.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/prepare.py": {
+    "original_sha256": "f04b831d7deb83045b50ab84770bf9cc763b4329c4d4da8f55ecfd62b9442543",
+    "shared_sha256": "f04b831d7deb83045b50ab84770bf9cc763b4329c4d4da8f55ecfd62b9442543",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/prepare.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/run_corrections.py": {
+    "original_sha256": "9fc716fae8abe4c159d926c0d52ff7c6ccabdd2283b6d6bc4281d4fc66f8783e",
+    "shared_sha256": "9fc716fae8abe4c159d926c0d52ff7c6ccabdd2283b6d6bc4281d4fc66f8783e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/run_corrections.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/run_growing.py": {
+    "original_sha256": "815bb230e7886e019839eb07c861769106e0635bdc43281e8d836ebe04c0fd63",
+    "shared_sha256": "815bb230e7886e019839eb07c861769106e0635bdc43281e8d836ebe04c0fd63",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/run_growing.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/schema_chat.py": {
+    "original_sha256": "69e5f1de1e7a07163cd8b5f3a97c8caf7ce6a35bfa863c26299a18c0dd008b24",
+    "shared_sha256": "8e135a4f5c469b831bdc11908570d1596d3c2335b6133741ae53b1cecb7e6335",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/schema_chat.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/schema_experiment_app.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/schema_lifecycle.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/schema_memory.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/schema_policy.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/setup_restored_growing.py": {
+    "original_sha256": "dbad03617e170cc688bd9026df0d249964fe03f15ced6136b0b2335327774ad8",
+    "shared_sha256": "dbad03617e170cc688bd9026df0d249964fe03f15ced6136b0b2335327774ad8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/setup_restored_growing.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/single_turn_policy.py"
+  },
+  "o3_schema_memory_growing20_v1/source_snapshots/start.py": {
+    "original_sha256": "d0ea8b829c5c912094a23105c7ec100d01619b135b9438f3292357a4f74ec749",
+    "shared_sha256": "d0ea8b829c5c912094a23105c7ec100d01619b135b9438f3292357a4f74ec749",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v1/source_snapshots/start.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/client.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/finalize_artifacts.py": {
+    "original_sha256": "cff3f8d2ae582aa69d7e37ae724baddb5afd2aa9d7267df410623aa07d2bfb23",
+    "shared_sha256": "cff3f8d2ae582aa69d7e37ae724baddb5afd2aa9d7267df410623aa07d2bfb23",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/finalize_artifacts.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/growing_transport.py": {
+    "original_sha256": "cd260bab37055f61a40ed6b74be780d9faf9721e2ce716fab6d84dd03942ba9e",
+    "shared_sha256": "9471a87ec9fb35d7bb329d93c6823f4fc94261293479fe31ccea8f0dd6721dfc",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/growing_transport.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/lineage.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/prepare_growing20_v2.py": {
+    "original_sha256": "0d5d935f7a4ec2cf011c9fdd51c16ff7f5d7241d0ea44d23315b2ffcf18bbabd",
+    "shared_sha256": "0d5d935f7a4ec2cf011c9fdd51c16ff7f5d7241d0ea44d23315b2ffcf18bbabd",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/prepare_growing20_v2.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/run_growing.py": {
+    "original_sha256": "64269f69fb06cda07103872639efc9c309d2962b9c4a6c964be8ed53f342bc4d",
+    "shared_sha256": "64269f69fb06cda07103872639efc9c309d2962b9c4a6c964be8ed53f342bc4d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/run_growing.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/run_single_turn.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/__init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/__init__.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/app.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/conversation_logging.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/database.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/experiment_logging.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/experiment_trace.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/grounded_response.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/model_compat.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_chat.py": {
+    "original_sha256": "06d8d1d4bc7e8e769c3d934b4c34832aafdd1be0a1da5e62257045b17c10080b",
+    "shared_sha256": "73fd5e5f0a9b2bc167d02c4958e52d95668f7138a55dad0747905afb7dba4767",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_chat.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_experiment_app.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_lifecycle.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_memory.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/schema_policy.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/backend/single_turn_policy.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/runtime/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/runtime/matched_schema_app.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/score.py"
+  },
+  "o3_schema_memory_growing20_v2/source_snapshots/start.py": {
+    "original_sha256": "1bc4cb0bb05494b85b8b2dcc0ac189c2112e7c305091d52692492e384b264dbf",
+    "shared_sha256": "dc2734625fb15d72414a57ee31411ffae6d6dbac19be7e66d422e54dbb4be7f4",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v2/source_snapshots/start.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/client.py": {
+    "original_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "shared_sha256": "512f64f79a1e1a1ece83d66fcc5c65339b3c534ef5aad562fce3878bdad3c989",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/client.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/finalize_artifacts.py": {
+    "original_sha256": "9fec4c6134325c3227712c5bb0392f12dcf09fedd65232ac6fe139406f875ab5",
+    "shared_sha256": "9fec4c6134325c3227712c5bb0392f12dcf09fedd65232ac6fe139406f875ab5",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/finalize_artifacts.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/growing_transport.py": {
+    "original_sha256": "9a16e08cad7a7aef6851d8c010825b0e4fad10c321c7921e237e72b4073bdb07",
+    "shared_sha256": "493c9fcfacbe0fec428d3b7763a31735fc5a20b68b414e8f08242b33beedb81a",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/growing_transport.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/kramabench_paraphrase_prompt.json": {
+    "original_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "shared_sha256": "7c71e4e068f3a592400444287cb98a62d4a9bda32fcddbcdff1ff27a0b616c38",
+    "source": "Capstone-II_Group-2/harness/kramabench_paraphrase_prompt.json"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/lineage.py": {
+    "original_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "shared_sha256": "4c58ba86f95ad6bcc927d3c2e00b8bc141fa00151a51e386a3478d9f4427855e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/lineage.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/prepare_growing20_v3.py": {
+    "original_sha256": "c3bf0d2ae03a4c2fb870652d559ec0117dbe114fd4b1bcc8abf62c3586e9a84f",
+    "shared_sha256": "c3bf0d2ae03a4c2fb870652d559ec0117dbe114fd4b1bcc8abf62c3586e9a84f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/prepare_growing20_v3.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/run_files/finalize_artifacts.py": {
+    "original_sha256": "54f115ba058a8382cb15286ba28656a24c8d0c34f4db68777d8e43d836e83b49",
+    "shared_sha256": "54f115ba058a8382cb15286ba28656a24c8d0c34f4db68777d8e43d836e83b49",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/finalize_artifacts.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/run_files/growing_transport.py": {
+    "original_sha256": "c16f156ae7c379df7073f273edfff387fc560b390edbb9343dd5539b92fba9f6",
+    "shared_sha256": "a6dc6f1f051b994fd45ba75d950047bd343cc4a9d44d659057948a9efb8f644c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/growing_transport.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/run_files/run_growing.py": {
+    "original_sha256": "16f2ae48307e13defedb6c7932d0aa6d137c4af2b2683cd9fc99070035d9b458",
+    "shared_sha256": "16f2ae48307e13defedb6c7932d0aa6d137c4af2b2683cd9fc99070035d9b458",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/run_growing.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/run_growing.py": {
+    "original_sha256": "acd4477b3eb79eaca4ba822d3e29776435139caabc6d420899c65956935e443f",
+    "shared_sha256": "acd4477b3eb79eaca4ba822d3e29776435139caabc6d420899c65956935e443f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/run_growing.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/run_single_turn.py": {
+    "original_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "shared_sha256": "563cfcfc1bcf6590fd440f1822d9bbea2e00aa9463d8186e53a0755552ccde0e",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/run_single_turn.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/__init__.py": {
+    "original_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "shared_sha256": "e3b58a4c72a710751590f586e67da355875ee6bc6f21fd489c3a38641bf5c154",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/__init__.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/app.py": {
+    "original_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "shared_sha256": "4626ea5ae71bddb07a137dcd266016720d7e57eac582de24bda84bd285e42f1f",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/app.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/conversation_logging.py": {
+    "original_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "shared_sha256": "a24e811c3b5135ad4ca5219de934627eb643dcbc9b354130152e9228fda17e9b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/conversation_logging.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/database.py": {
+    "original_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "shared_sha256": "ebda5304ca022b4db17585566fd30ef866d5d74b559f3aa9e68c367272cec84d",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/database.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/experiment_logging.py": {
+    "original_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "shared_sha256": "caf197da1f263b0ad24573f89721a4e606c2f0473d67a0d56e176f16789f56c0",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/experiment_logging.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/experiment_trace.py": {
+    "original_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "shared_sha256": "5b124dfdc7c03d8913f2c7c927d890eda56091dcfaa52072b8bdfb78c37c14b8",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/experiment_trace.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/grounded_response.py": {
+    "original_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "shared_sha256": "c160861610b8c8a5532dc49c819e098b2b673591cdd726241a1a2bf4b5502627",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/grounded_response.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/model_compat.py": {
+    "original_sha256": "7b12d2743bb19a2be932c44d2a2bc9dfb5187ca363155b16f3450449cc6f2614",
+    "shared_sha256": "ddc4aa5f379d84f6f47e6fe29a5256485032d5ca691b397520c62e683d4651f1",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/model_compat.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_chat.py": {
+    "original_sha256": "06d8d1d4bc7e8e769c3d934b4c34832aafdd1be0a1da5e62257045b17c10080b",
+    "shared_sha256": "73fd5e5f0a9b2bc167d02c4958e52d95668f7138a55dad0747905afb7dba4767",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_chat.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_experiment_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_experiment_app.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_lifecycle.py": {
+    "original_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "shared_sha256": "538ef2080bc2b2f3615892371d1c9cdc539240837cfa09b3d64937146c69584b",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_lifecycle.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_memory.py": {
+    "original_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "shared_sha256": "078bbdd99ef0160526b445d99f7e7db2d48bbecdf55292eecfdc39bae7559a36",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_memory.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_policy.py": {
+    "original_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "shared_sha256": "08a2b4d8629a07921d820ef3b6879958c503e446286886902112d1a8c1ab44e9",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/schema_policy.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/single_turn_policy.py": {
+    "original_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "shared_sha256": "a38372cd8e0bde3d909fce8f28cdc5183a831d6f606b438cccf7bcad1c58771c",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/backend/single_turn_policy.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/runtime/matched_schema_app.py": {
+    "original_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "shared_sha256": "e2c27a140cefa7311123c46fc27130c53b0a7ad97bfb30f9806586163ebc35d3",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/runtime/matched_schema_app.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/score.py": {
+    "original_sha256": "a37cc6ce5e85366effc7a74f44aaa4a883892b399ca33f9e3ec80346fdceb4e1",
+    "shared_sha256": "b3d5c001b4203f1d8459d3aa6963b5f9e8f61b40affc76375eec47dba8bb0016",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/score.py"
+  },
+  "o3_schema_memory_growing20_v3/source_snapshots/start.py": {
+    "original_sha256": "1bc4cb0bb05494b85b8b2dcc0ac189c2112e7c305091d52692492e384b264dbf",
+    "shared_sha256": "dc2734625fb15d72414a57ee31411ffae6d6dbac19be7e66d422e54dbb4be7f4",
+    "source": "Capstone-II_Group-2/results/o3_schema_memory_growing20_v3/source_snapshots/start.py"
+  }
+}
